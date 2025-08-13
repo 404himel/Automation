@@ -1,0 +1,1392 @@
+Page,Text
+1,"NaturalLanguageProcessingJournal7(2024)100069
+ContentslistsavailableatScienceDirect
+NaturalLanguageProcessingJournal
+journalhomepage:www.elsevier.com/locate/nlp
+SentimentanalysisofBanglalanguageusinganewcomprehensivedataset
+BangDSAandthenovelfeaturemetricskipBangla-BERT
+Md.ShymonIslam∗,KaziMasudulAlam
+KhulnaUniversity,Khulna9208,Bangladesh
+A R T I C L E I N F O A B S T R A C T
+Keywords: In this modern technologically advanced world, Sentiment Analysis (SA) is a very important topic in every
+Sentimentanalysis language due to its various trendy applications. But SA in Bangla language is still in a dearth level. This
+Bangladataset workfocusesonexaminingdifferenthybridfeatureextractiontechniquesandlearningalgorithmsonBangla
+Bangla-BERT Document level Sentiment Analysis using a new comprehensive dataset (BangDSA) of 203,493 comments
+Skipgram
+collected from various microblogging sites. The proposed BangDSA dataset approximately follows the Zipf’s
+CNN
+law, covering 32.84% function words with a vocabulary growth rate of 0.053, tagged both on 15 and 3
+Bi-LSTM
+categories.Inthisstudy,wehaveimplemented21differenthybridfeatureextractionmethodsincludingBag
+ofWords(BOW),N-gram,TF-IDF,TF-IDF-ICF,Word2Vec,FastText,GloVe,Bangla-BERTetcwithCBOWand
+Skipgram mechanisms. The proposed novel method (Bangla-BERT+Skipgram), skipBangla-BERT outperforms
+allotherfeatureextractiontechniquesinmachineleaning(ML),ensemblelearning(EL)anddeeplearning(DL)
+approaches.AmongthebuiltmodelsfromML,ELandDLdomainsthehybridmethodCNN-BiLSTMsurpasses
+theothers.ThebestacquiredaccuracyfortheCNN-BiLSTMmodelis90.24%in15categoriesand95.71%in
+3categories.Friedmantesthasbeenperformedontheobtainedresultstoobservethestatisticalsignificance.
+Forbothreal15and3categories,theresultsofthestatisticaltestaresignificant.
+1. Introduction predefinedcategoriessuchaspositive,negativeorneutral(traditional
+approach) classes, or in a broader sense to happy, sad, angry, love,
+Sentimentanalysis(SA)whichisalsoknownasopinionminingisa fun,enthusiasm,boring,disgust,fear,hate,worry,troll,sexual,bully,
+process of determining a person’s views on a particular topic (Kabir neutral etc categories is basically termed as sentiment analysis (Bitto
+et al., 2023; Islam and Alam, 2023a). SA is the mining study of etal.,2023).
+human opinion that analyzes people’s opinions, feelings, evaluations Whysentimentanalysisisimportant?Letussearchfortheanswer
+andjudgmenttowardssocialentitiessuchasservices,products,people, ofthisasking.Peoplebelieveinhumanreviewonatopicmorethantra-
+events,organizationsetc(Kabiretal.,2023;IslamandAlam,2023b). ditionaladvertising(Prottashaetal.,2022).Nowadaysanybodygofor
+Sentimentscanvaryacrossculturesandlanguages(Nafisaetal.,2023). purchasingaproductorservicefirstlyseekthereviewsoftheprevious
+It classifies the polarity of a document as whether the opinion being buyersofthatsimilarproductorservice.So,publicopiniontowardsa
+communicated through blog, review, tweet, news, comment etc. is productorserviceisanimportantissueforthebuyers.Buyersalways
+positive, negative, or neutral. Traditional approach that is generally consider the thing in mind that what the common people are saying
+implied in SA is to classify the human comment, review, blog, news about that product or service. Nowadays almost every organization
+aspositive,negativeorneutralclass.Humanopinions,feelings,evalu- maintainstheirownwebsitefromwherebuyerscanbuytheirnecessary
+ationsandjudgmentstowardssocialentitiescannotbelimitedtoonly products or services from online. After the period of COVID-19, this
+positive, negative and neutral categories. In a broader sense, positive is the most common form of product or service dealings (Bhowmik
+classitselfcarriesseveraldifferentsentimentalformslikehappy,love, et al., 2022). Also the organizations need to know the opinion of the
+joy, enthusiasm, fun, care, excited, surprise, relief, bliss, satisfaction customerstowardstheirproducttostayuptothemarkatthemarket
+etc and so on. Similarly the negative category itself carries various place.Tostayaliveinthemarketplace,organizationsalwaysanalyze
+emotionalformssuchassad,angry,boring,disgust,fear,hate,worry, the customer reviews towards their products and the products from
+troll, sexual, bully etc. Some comments cannot be defined in any of rivalparties.Byanalyzingcustomersentimentscompaniestrytokeep
+the predefined categories that are referred to as neutral categories. theirreputation.So,opinionminingwhichisalsoknownassentiment
+The task of correctly identifying the polarity of a comment to some analysisisaveryimportantissue.
+∗ Correspondingauthor.
+E-mailaddresses: shymum1702@cseku.ac.bd(Md.S.Islam),kazi@cseku.ac.bd(K.M.Alam).
+https://doi.org/10.1016/j.nlp.2024.100069
+Received30July2023;Receivedinrevisedform4March2024;Accepted30March2024
+2949-7191/©2024TheAuthor(s). PublishedbyElsevierB.V.ThisisanopenaccessarticleundertheCCBYlicense
+(http://creativecommons.org/licenses/by/4.0/)."
+2,"Md.S.IslamandK.M.Alam NaturalLanguageProcessingJournal7(2024)100069
+Nowadays internet has become the most valuable part of our life. methods(Shafinetal.,2020).Ifmachinelearningsystemsaretrained
+Inthiscentury,onecannotimagineadaywithoutusingtheinternet, withbenchmarkinstancesofdifferentsentiments/emotions,machines
+browsing different social media accounts, posting different types of can automatically learn how to detect sentiment without the help of
+content on his profile. Everyone is maintaining a huge network on human interaction (Shafin et al., 2020). Supervised machine learning
+the internet with which he interacts daily (Sumit et al., 2018). So, (ML) algorithms such as Naive Bayes (NB), Decision Tree (DT), Lo-
+millionsofposts,blogs,comments,reviews,opinionsaregatheredon gistic Regression (LR), K-Nearest Neighbors (K-NN), Support Vector
+the internet everyday (Habibullah et al., 2023). People express their Machine(SVM)etc.ensemblelearning(EL)algorithmssuchasRandom
+thoughts,feelings,opinions,evaluationsonaparticulartopicgenerally Forest(RF),GradientBoost(GB),XGboost(XGB),LightGBMetc.deep
+intheformoftextontheInternetindifferentlanguagesandplatforms. learning(DL)algorithmssuchasConvolutionalNeuralNetwork(CNN),
+Numerous research studies have been done on sentiment analysis in Recurrent Neural Network (RNN), Long Short Term Memory (LSTM),
+English, Chinese, Hindi, Japanese, Arabic and Urdu languages while Bidirectional Long Short Term Memory (BiLSTM) etc are greatly ap-
+sentimentanalysisinBengalilanguageisstillinadearthlevel(Nafisa plicable for sentiment analysis (Nafisa et al., 2023; Prottasha et al.,
+et al., 2023; Bitto et al., 2023; Junaid et al., 2022). Few research 2022).
+workshavebeenconductedinBengalilanguageonsentimentanalysis In this work, we have proposed a method for sentiment anal-
+due to lack of resources, datasets/corpus and complexity of Bengali ysis on Bangla language based on a new comprehensive document
+language(Habibullahetal.,2023;Bittoetal.,2023;Aminetal.,2019). leveldatasetandmachinelearninganddeeplearningapproaches.The
+Bangla(Bengali),anancientIndo-Europeanlanguage,theseventhmost dataset contain a total of 203,463 Bangla comments collected from
+spoken language and is used daily by more than 250 million people variousmicrobloggingsites.Wehaveexaminedvarioushybridfeature
+intheworld,itistheprimarylanguageofBangladeshandsecondary metricsandvariousML,ELandDLalgorithms.Thefollowingsarethe
+languageofIndia(Habibullahetal.,2023;Bhowmiketal.,2022).Its contributionsoftheproposedwork:
+useisbecomingmoreprevalentwiththerecentgrowthofonlinemicro-
+1. A newly created comprehensive Bangla sentiment corpus of
+blogging sites (Azmin and Dhar, 2019). Bangladeshis are increasingly
+203,463 comments from 5 microblogging sites (Facebook,
+involvedinonlineactivitiessuchasconnectingwithfriendsandfam-
+YouTube,Instagram,TikTok,Likee),manuallytaggingtheminto
+ily through social media, expressing their opinions and thoughts on
+15 categories containing 204,6150 tokens and 165,319 unique
+popular micro-blogging and social networking sites, sharing opinions
+tokens.
+andthoughtsthroughcommentsononlinenewsportals,onlinemarket
+2. Validatethedatasetby40nativeBanglaspeakerswithavalida-
+places and so on Hassan et al. (2022). This brings about a large
+tionaccuracyof94.67%.
+amount of user-generated information on various sites, which can be
+3. Examining various feature extraction techniques such as BOW,
+used for many applications. Sites need to examine the millions of
+N-gram, TF-IDF, TF-IDF-ICF, Word2Vec, FastText, GloVe,
+messages posted daily, extract all relevant posts for that product or
+Bangla-BERTetcandgropingthemtoformhybridfeaturemet-
+service,analyzevarioustypesofuserfeedback,andfinallyoutlineuser
+ricsandmakeacomparativestudyamongthemonthecreated
+feedback to gain useful information. This task can be done manually
+Banglasentimentdatasettoextractimportantfeaturesandmake
+by humans but it is very time consuming and tedious. This is why
+acomparativestudyamongthetechniquesapplied.
+the concept of creating automated systems for sentiment analysis has
+4. The proposed novel hybrid feature extraction method (Bangla-
+becomesoimportant.
+BERT+Skipgram),skipBangla-BERT,outperformsallothertech-
+Sentiment analysis is also termed as opinion mining, opinion ex-
+niques.
+traction, sentiment extraction, sentiment mining, subjectivity analy-
+5. Applying ML, EL and DL algorithms that generates better per-
+sis, emotion analysis, review mining, polarity analysis, emotional AI
+formanceindifferentmetricscomparedtostate-of-the-arttech-
+etc(Hassanetal.,2022;Prottashaetal.,2022).Sentimentanalysishas
+niques. The hybrid CNN-BiLSTM model surpasses the existing
+a lot of empirical and practical applications such as product analysis,
+state-of-the-artmethods.
+socialmediamonitoring,marketanalysis(Nafisaetal.,2023),product
+review analysis (Bitto et al., 2023), market trend analysis (Bhowmik Inthischapter,webrieflydescribethebasicconceptsofsentiment
+etal.,2022),customerinterestanalysis,moviereviewanalysis(Hassan analysis oropinion mining andits present perspective onBangla nat-
+etal.,2022),politicalreviewanalysis(TabassumandKhan,2019)etc. urallanguageprocessinginSection1,relatedworksinSection2,the
+Sentiment analysis is very important for business industries, NGOs, proposed methodology for sentiment analysis on Bangla language in
+Governmentsandotherorganizations(Hassanetal.,2022).Sentiment Section3,experimentalresultsanalysisanddiscussioninSection4and
+analysiscanbeperformedinthreedifferentlevels.Theyaredocument Section5concludestheworkwithsomefutureremarks.
+level, sentence level and aspect level (Prottasha et al., 2022). The
+documentlevelconsidersthatadocumenthasanopiniononanentity, 2. Relatedworks
+and the task is to classify whether an entire document expresses a
+positive or negative sentiment (traditional SA). The task at the sen- Inthismoderntechnicallyadvancedworld,sentimentanalysisisa
+tence level are with sentences and from a sentence it can be decided topicofgreatimportanceineverylanguage.Someoftherecentstudies
+whether the sentence is positive, negative or neutral (traditional SA). ofBanglaSAarediscussedandsummarizedhere.
+The aspect level broadly known as aspect-based sentiment analysis An extensive dataset for sentiment classification from Bangladesh
+performsafine-grainedanalysisthatrecognizesaspectsofaprovided e-commerce reviews (Daraz and Pickaboo) was conducted by Rashid
+document or sentence and the sentiment expressed towards each as- etal.(2024),thisstudyproposedadatasetconsistingof78,130reviews
+pect(RahmanandDey,2018).Forexample,cricketisanaspectwhere including 67,268 positive and 10,862 negative reviews from a wide
+sentiment analysis can be performed, all the comments or reviews of rangeofproducts.Verse-basedemotionanalysisofBanglamusicfrom
+peoplearerelatedtothataspect(cricket).Similarlyrestaurant,election, lyrics was proposed by Mia et al. (2024), the authors developed a
+football, world cup, fifa, movie, cinema, drama, viral person can be new dataset comprising of 6500 verses from 2152 Bangla songs and
+someexamplesofdifferentaspects.IneachdifferentaspectSAcanbe manuallyannotatedtheminto3emotionclassesnamelyLove,Sadand
+applied. Idealistic, furthermore used several machine learning and neural net-
+Sentimentanalysisisawellknownapplicationofnaturallanguage work based classifiers. Among the models BERT outperformed others
+processing(NLP)(Bittoetal.,2023).SAiswidelyimplementedusing withanaccuracyof65%.Amachinelearningbasedmethodforthesen-
+machinelearningindifferentareas(Nafisaetal.,2023).Sentimentof timentanalysisofBanglafoodreviewswasproposedbyIslamandAlam
+texts can be impact fully analyzed with the help of machine learning (2023b)creatingadatasetof44,491reviewsfromdifferentFacebook
+2"
+3,"Md.S.IslamandK.M.Alam NaturalLanguageProcessingJournal7(2024)100069
+pagesandgroups.Theauthorsimplementedseveralmachinelearning 60%and70%dataastestdataset.Using30%dataastestdatasetthey
+algorithmssuchastheMNB,SVM,KNN,LRandRF;andvariousdeep obtainedaccuracy88.81%inSVM,85.92%inRandomForest,80.14%
+learningalgorithmsnamelyCNN,LSTM,GRU,Bi-LSTM,Bi-GRU,CNN- inKNN,88.09%inLogisticRegression,83.03%inDecisionTree.Inthe
+LSTM,CNN-BiLSTM,CNN-GRUandCNN-BiGRU.Amongthesemodels, testdatasettherealreviewsweredistributedas62.5%positivereviews
+RFandCNN-BiGRUoutperformedothersfromMLandDLdomainsre- and37.5%negativereviewswhilethemodelpredicted58.3%positive
+spectivelywithanaccuracyof88.73%and90.96%,furthermore,they reviewsand41.7%negativereviews.
+also considered the Friedman statistical test and explainable NLP to AnautomatedsystemforsentimentanalysiswasproposedbyTuhin
+explaintheperformanceofthebestfittedmodel.BanglaBookwhichisa et al. (2019) from Bangla text using supervised learning techniques.
+newlarge-scaleBangladatasetcollectedfrombookreviewswas(Kabir The authors implemented sentence and document level of sentiment
+et al., 2023) proposed that consists of 158,065 samples. The authors analysis.Theycreatedasentimentdatasetconsistingof7500sentences
+usedBOWandN-gramsasfeatureextractionmethods,afterwardsim- whichwastaggedmanuallybythemintosixbasicemotioncategories
+plementedMLandDLclassifiersandobtainedhighest0.9331f1-score namely happy, sad, excited, angry, tender and scared. From the six
+withBERT.AnotherworkfromNafisaetal.(2023)compiledamethod emotion categories, they mapped the happy, excited and tender cate-
+forbipolarSAofonlinenewscomments,implementedsixMLmodels goriestothehigheremotionlevelpositivecategoryandrestofthethree
+along with BOW and TF-IDF transformers and a DL approach LSTM emotioncategories(sad,angryandscared)tonegativeclass.Theysplit
+along with Word2Vec metric. They obtained highest 80% accuracy their built corpus into training dataset and test dataset using holdout
+withRFand83%withLSTM.Anothernewstudywasperformed(Bitto methodandtook7400sentencesfortrainingandonly100sentencesfor
+etal.,2023)fortheuserreviewscollectedfromfooddeliverystartups. testing. They implemented two classification algorithms: Naive Bayes
+Theycollected1400reviewsfrom4fooddeliveryFacebookpagesand and Topical approach and compared their proposed work with two
+applied bipolar SA. Applying ML and DL algorithms, they obtained otherpapersonsentimentanalysisfromBengalitexts.Topicalapproach
+highest accuracy of 89.64% using XGB and 91.07% from LSTM. An acquiredhighestaccuracyabove90%butonlyfor100testsentences.
+extendedlexicondictionarybasedmethodwas(Bhowmiketal.,2022) Two new datasets for aspect-based sentiment analysis (ABSA) in
+proposedwheretheauthorsutilizedDLalgorithmsanddeployedintwo Bangla language were introduced by Rahman and Dey (2018). Senti-
+aspectbaseddatasetscollectedfromKabiretal.(2023).Theyobtained mentanalysiscanbeperformedinthreedifferentlevels.Theyaredoc-
+highest84.18%accuracyusingahybridmodelBERT-LSTM.AtHassan umentlevel,sentencelevelandaspectlevel(RahmanandDey,2018).
+etal.(2022),theauthorsproposedamethodforBanglaconversation Theycreatedtwonewdatasets(name:CricketdatasetandRestaurant
+reviews, they collected 1141 data from Bangla movies and short film dataset)forABSA.Atotalof2900commentsfromtheCricketdomain
+scripts and implemented seven ML algorithms and recorded highest covering 5 aspect categories make up the Cricket dataset and 2600
+85.59%accuracywithSVM.AnotherstudycarriedbyProttashaetal. reviewsfromRestaurantsmakeuptheRestaurantdataset.Theauthors
+(2022)focusedontransferlearningstrategyofBERTbasedsupervised collectedcommentsfromdifferentFacebookpages,BBCBangla,Daily
+finetuning.Theyexamined6differentpubliclyavailabledatasetsand ProthomAloetc.forCricketdataset.TheCricketdatasetwasannotated
+obtained highest results with the hybrid model CNN-BiLSTM along bysixnativegraduatestudentsfromsecondyear,onefacultymember,
+with BERT based fine tuning. They proved by experiments that BERT one MS student and two employees from Institute of Information
+outperform Word2Vec, FastText, GloVe feature extractor techniques. Technology, University of Dhaka, into batting, bowling, team, team
+Another DL based study was performed in Alvi et al. (2022) using management and other aspects. They validated the cricket dataset
+LSTM,GRUandBLSTMclassifiersalongwith10-foldcrossvalidation basedonzipf’slawandmeasuredanintraclasscorrelationvalueof0.71
+andachievedhighest78.41%accuracyscore. to validate the annotation method. To build the Restaurant dataset,
+A method for Bangla text sentiment analysis using supervised ma- they directly took assistance from the English standard Restaurant
+chine learning with extended lexicon dictionary was proposed by dataset. Abstract translations of all comments were done with their
+Bhowmik et al. (2022). The authors collected datasets from Rahman proper annotations into Bangla. A total of 2800 comments were con-
+and Dey (2018), there were two aspect based datasets, one is the tained in the main English dataset. The Restaurant dataset was based
+Cricket dataset with a total of 2059 comments and the other is the on five aspect categories food, price, service, ambiance and miscella-
+Restaurantdatasetwith2979commentsbothcoveringthreesentiment neous.Boththedatasetswerelabeledintothreetargetsentimentlabels
+categoriespositive,negativeandneutral.Theycreatedaweightedcat- positive,negativeandneutral.TheyappliedTF-IDFtoextractfeatures
+egorical lexicon data dictionary (LDD) for extracting sentiments from fromtexts.Theyhaveimplementedthreesupervisedmachinelearning
+Banglatexts.Therewereatotalof1056and1115activesentimental algorithms:SVM,RandomForestandKNN.OntheCricketdataset,they
+tokens as well as 970 and 2190 contradictory tokens in Cricket and obtained the highest f1-score of 0.37 in the Random Forest classifier
+Restaurantdatasetsrespectively.Theyalsodevelopedtheweightedlist whilethehighestf1-scoreobtainedfortheRestaurantdatasetwas0.42
+ofdictionariesforBanglaconjunction,adjectiveandadverbquantifier. fromKNN.
+They developed a rule based BTSC algorithm of 30 steps that can AmethodforsentimentanalysisonBanglaandRomanizedBangla
+classify the polarity of a Bangla document or sentence. The BTSC textwasproposedbyHassanetal.(2016)usingdeeprecurrentmodels.
+algorithm basically works on the basis of LDD and POS tagging and The authors considered standard Bangla, Banglish (mixing of Bangla
+produces an SCS value (score of sentence) that is either less than 0 words with English words) and Romanized Bangla in this research
+(belonging to the negative category), or greater than 0 (belonging to work. They created a dataset with 9337 samples (BRBT dataset), of
+thepositivecategory)orequalto0(belongstoneutralcategory). which 6698 samples are Bangla and 2639 samples are Romanized
+Fortheproductreviewsentimentanalysisamethodwasproposed Bangla (RB dataset). They collected data from five different sources:
+by Shafin et al. (2020) using NLP and machine learning in Bangla 4621 samples from Facebook, 2610 samples from Twitter, 801 from
+language. Online marketing become very popular after the period of YouTube,1255fromonlinenewsportals,and50samplesfromproduct
+COVID-19 and Bikroy, Daraz, Evaly, Chaldal.com are some popular review pages and tagged them into three emotion categories — posi-
+e-commerce sites in Bangladesh (Shafin et al., 2020). The authors tive,negativeandambiguous.Theyutilizedtwonative(Bangla)human
+collected 1020 reviews from Bangla e-commerce sites. They prepro- experts to annotate all the test samples for a total of two validations
+cessed their data and used TF-IDF to extract important features from oneannotatorknewnothingabouttheother’sdecisions.Toshowthe
+the dataset before go for ML models. Their dataset contained 52.2% validityoftheperformedtaggingprocedure,theyshowedaconfusion
+positive reviews and 47.8% negative reviews. They implemented five matrixaboutalltheannotatedtestsamplesandfromthisitwasproved
+supervised ML algorithms, they are — SVM, Random Forest, KNN, that the annotators agreed on 75% of the test samples. They mainly
+LogisticRegressionandDecisionTree.Theyexamined30%,40%,50%, usedRecurrentNeuralNetwork(RNN),ifwewanttobemorespecific
+3"
+4,"Md.S.IslamandK.M.Alam NaturalLanguageProcessingJournal7(2024)100069
+Table1
+SummaryoftherecentworksforthesentimentanalysisfromBanglatext
+Name Year Dataset No.of Dataset Datasetpublicly Feature Bestmodel Bestmodel
+used classes ownership available? metric (ML) (DL)
+2024 6500 3 Self No TF-IDF SGD BERT
+Miaetal.(2024) GloVe
+Rashidetal.(2024) 2024 78,130 2 Self Yes N/A N/A N/A
+IslamandAlam 2023 44,491 3 Self No TF-IDF RF CNN-BiGRU
+(2023b)
+Kabiretal.(2023) 2023 1,58,065 3 Self No BOW RF Bangla-BERT
+N-Gram
+Bittoetal.(2023) 2023 1400 2 Self No Word2Vec XGB LSTM
+Hassanetal.(2022) 2022 1141 3 Self No N/A N/A Bangla-BERT
+Junaidetal.(2022) 2022 1040 2 Self No BOW LR LSTM
+N-Gram
+TF-IDF
+Word2Vec
+GloVe
+Prottashaetal.(2022) 2022 2900, 3 Collected Yes Word2Vec SVM CNN-BiLSTM
+2600 FastText
+GloVe
+BERT
+Bhowmiketal.(2022) 2022 2900, 3 Collected Yes Word2Vec N/A BERT-LSTM
+2600
+Alvietal.(2022) 2022 7000 3 Collected Yes Word2Vec N/A GRU
+we will say they used LSTM based neural networks which contained study, it is clear that no benchmark dataset is still available for sen-
+three layers namely the embedding layer, LSTM layer and a fully timent analysis on Bangla language. So, there is a scope to build one
+connected layer containing three nodes. They obtained a maximum ormorebenchmarkdatasetsforBanglasentimentanalysis.
+accuracyof78%with2categories,and70%with3categoriesonthe
+Bangladataset,55%accuracyontheBRBTdatasetwith2categories,
+2.1.2. Fewernumberofcategories(polaritylabels)
+and22%accuracyon3categoriesusingcategoricalcrossentropyloss.
+Traditional approach that is generally implied in SA is to classify
+AmethodwasproposedbyChowdhuryandChowdhury(2014)for
+the human review as positive, negative or neutral class. The authors
+performingsentimentanalysisinBanglamicroblogposts.Theauthors
+ofKabiretal.(2023),Bittoetal.(2023),Hassanetal.(2022,2016),
+collected 1300 Bangla tweets using the Twitter API and created their
+Shafinetal.(2020),ChowdhuryandChowdhury(2014),Rahmanand
+dataset. Instead of manual annotation they applied a semi-supervised
+Dey (2018), Bhowmik et al. (2022), Prottasha et al. (2022) used this
+bootstrappingmethod(constructingalexicondictionaryof737single
+traditionalapproach.AnotherworkfromTuhinetal.(2019)usedsix
+words) to annotate tweets into positive or negative sentiment cate-
+basicemotioncategoriesnamelyhappy,sad,excited,angry,tenderand
+gories. They split their dataset into training and test sets using the
+scared.So,thereisascopetoconsidermorepolaritylabelsinBangla
+holdoutmethod,leaving1000instancesfortrainingand300fortest-
+SAinsteadofusingonlythetraditionalclasseswhichcanreflectmore
+ing.Twostate-of-the-artsupervisedlearningmodels,namelySVMand
+actualfeelingsofhumanbeing.
+MaxEnt,wereusedinthisstudy.Thirteendifferentfeatureswereused
+for both classifiers and f-scores were measured for both positive and
+negative categories. They achieved highest f-score 0.93 and accuracy 2.1.3. Theuseoftraditionalfeatureextractionmethods
+93%usingSVMforbothcategorieswith(unigram+emoticon)feature. Fortextminingrelatedworks,TF-IDF,N-gramandBOWisthemost
+common traditionally used feature extraction metrics for ML models.
+2.1. Observationsfromliteraturereview The authors of Kabir et al. (2023), Nafisa et al. (2023), Shafin et al.
+(2020),Tuhinetal.(2019)usedthesemetrics.Anewfeatureextractor
+Wehaveseveralobservationsfromtheliteraturebeingstudied.The namedlexicondatadictionary(LDD)isusedbyBhowmiketal.(2022).
+summary of the recent works for the sentiment analysis from Bangla The authors of Nafisa et al. (2023), Prottasha et al. (2022) used
+textisgiveninTable1.Theobservedfindingsaresummarizedinthe word embedding model of Word2Vec and BERT respectively. But the
+subsequentsections.
+authors (Chowdhury and Chowdhury, 2014) used 13 different hybrid
+featureextractors.Therefore,itisnoticedthatmostoftheworksmainly
+2.1.1. Smalldatasetsize
+used the traditional feature extraction methods. So, there is a scope
+An annotated high quality dataset is the pre-requisite of any NLP
+to use different hybrid feature extraction methods for the sentiment
+based classification task (Rahman, 2019). The datasets developed by
+analysisonBanglalanguage.
+Kabir et al. (2023) contain 158,065 samples, dataset of Bitto et al.
+(2023)containonly1400reviewsfromFacebookpages,datasetofHas-
+san et al. (2022) consists of 1141 data samples from Bangla movies 2.1.4. Domination of deep learning models over fundamental machine
+andshortfilmscripts,datasetofHassanetal.(2016)haveonly9337 learningmodels
+samples (BRBT dataset), dataset of Shafin et al. (2020) contain 1020 Most of the recent methods on Bangla sentiment analysis focuses
+reviews from Bangla e-commerce sites, dataset of Tuhin et al. (2019) onboththeMLandDLmodels,buttheobtainedresultsofDLmodels
+containing7500sentencesanddatasetofChowdhuryandChowdhury surpass the traditional ML models. The methods proposed by Kabir
+(2014) contains 1300 Bangla tweets. Two aspect based datasets on etal.(2023),Bittoetal.(2023),Bhowmiketal.(2022),Prottashaetal.
+Cricket(2900samples)andRestaurant(2600samples)wereproposed (2022)achievedbetterresultswith DLmodelsandso doesforothers
+by Rahman and Dey (2018), and later the authors of Bhowmik et al. also.So,thereisacleardominationofdeeplearningmodelsoverthe
+(2022), Prottasha et al. (2022) used those datasets. From the above fundamentalmachinelearningmodels.
+4"
+5,"Md.S.IslamandK.M.Alam NaturalLanguageProcessingJournal7(2024)100069
+newsocialsiteslikeTikTokandLikee(smallvideocommunity)sowe
+have also considered these two new sites. Bangla comments are rare
+onInstagram,sowecouldnotcollectmorecommentsfromInstagram.
+Wehavecollecteddatausingourself-developedcrawlerandnamedit
+asSentimentAnalysisDatasetCrawler(SAD_crawler).Thepseudocode
+ofthedevelopedcrawlerisshowninAlgorithm1whereX,Y,P andQ
+are all dynamic classes; getElementsByClassName(), replace(), trim(),
+include() are several used methods and copied_content is the output
+variabletostoreBanglacomments.
+Algorithm1SAD_Crawler
+1: TakeacontentdtocollectBanglacomments
+2: Takeanemptyvariablealldatatostorecomments
+3: alldata←NULL
+4: englishWordPattern(EWP)←[a-zA-Z]
+5: comments←d.getElementsByClassName(‘‘X"")[0]
+6: c←comments
+7: length←c.getElementsByClassName(‘‘Y"").length
+8: for𝑖𝑖𝑛𝑙𝑒𝑛𝑔𝑡ℎdo
+9: rc←getElementsByClassName(‘‘P"")[0]
+10: rc←rc.innerText.replace(EWP,‘‘"")
+11: co←c.getElementsByClassName(‘‘Y"")[i].rc
+12: if𝑐𝑜.𝑡𝑟𝑖𝑚()==𝑁𝑈𝐿𝐿then
+13: continue
+14: endif
+15: alldata←alldata+comment+‘‘\t""
+16: try
+17: r←d.getElementsByClassName(‘‘Y"")
+18: s←r[i]
+19: t←s.getElementsByClassName(‘‘Q"")
+Fig.1. WorkflowoftheproposedBanglaSAsystem. 20: likes←t[0].innerText
+21: if𝑙𝑖𝑘𝑒𝑠.𝑖𝑛𝑐𝑙𝑢𝑑𝑒(}}𝑙𝑖𝑘𝑒𝑠ε)then
+22: alldata←alldata+likes+‘‘\n""
+23: else
+3. Proposed methodology for sentiment analysis on bangla lan-
+24: alldata←alldata+‘‘""+‘‘\n""
+guage
+25: endif
+26: catchExpectedexception
+Sentimentanalysis(SA)istheminingstudyofhumanopinionthat
+27: alldata←alldata+‘‘""+‘‘\n""
+analyzespeople’sopinions,feelings,evaluationsandjudgmenttowards
+28: endtry
+socialentitiessuchasservices,products,people,events,organizations
+29: endfor
+etc (Nafisa et al., 2023). An annotated high quality dataset is the
+30: copied_content←copy(alldata)
+pre-requisite of any NLP based classification task (Rahman, 2019). In
+31: Output:Incopied_contentvariable,Banglacommentanditsvisible
+this work (SA_Bangla), we have proposed a method for Bangla SA
+reactionnumber(likes)arecopied.
+usinganewnovelcomprehensivedatasetandapplyingvarioushybrid
+32: Pastethecopiedcontenttoanexcelfiletosavethedata
+feature extraction techniques. Our work starts with data collection,
+thengraduallyweadoptseveralmorestepssuchasdatapreprocessing,
+datavisualization,splitthedatasetintotrainingandtestsets,feature 3.2. Dataannotationandvalidation
+extraction, building models and evaluate results etc. Fig. 1 illustrates
+theworkflowoftheproposedmethod. Wehaveannotatedthecollected203,463Banglacommentsmanu-
+allybyfivehumanexperts(4graduatestudentsand1MSstudent)into
+15 basic sentiment categories such as happy, sad, angry, enthusiasm,
+3.1. Datacollection
+fun,love,sexual,boring,disgust,surprise,fear,worry,hate,reliefand
+neutral which takes around six month. Among the 15 categories, the
+Currently micro-blogging sites are being used by a large number
+base emotion classes are subsequently mapped to 3 higher sentiment
+of Bangla speakers (Chowdhury and Chowdhury, 2014), millions of
+categories such as happy, enthusiasm, fun, love, surprise and relief
+people are commenting and texting in Bangla language using various
+belongtopositivesentimentcategoryandrestoftheothersbelongto
+socialmediaplatformssuchasFacebook,YouTube,Instagram,TikTok,
+negative sentiment category and the unidentified or mixed comments
+Likee and so on. We have collected Bangla comments by using our
+belong to neutral category. To test the validity of the annotation
+self-developedcrawlersfrom5micro-bloggingsites,atotalof203,463
+process,wehaveconductedananalysiswith40nativeBanglaspeakers
+Banglacommentswerecollectedandsavedinanexcelfilecontaining who are graduate students of North Western University, Bangladesh,
+5columns:comment,basicsentimentcategory,highersentimentcategory, eachstudentwasgiven100differentcommentsandaskedtoannotate
+reaction number and data source. Six people were involved in data theminto15predefinedsentimentcategories.Soafterrunninganaudit
+collection process (4 males and 2 females) and 5 were involved in onatotalof4000comments(with800sampleseachfromFacebook,
+data annotation process (3 males and 2 females) and their details YouTube, Instagram, TikTok and Likee) we found that it provides
+informationaregiveninTable2.Theoverallsummaryofthedomain 94.67% accuracy. The confusion matrix of the annotation process is
+baseddatacollectionispresentedinTable3.Wehavecollectedmore showninFig.2andthecompletedescriptionofthedatasetisgivenin
+datafromFacebookandYouTubebecauseBanglacommentsaremore Table4,wherewehaveshowncategorybasedmeasurementsincluding
+available there. Nowadays Bangladeshis are very interested in using no.oftotalcomments,tokens,uniquetokens,top2topickeywordsetc.
+5"
+6,"Md.S.IslamandK.M.Alam NaturalLanguageProcessingJournal7(2024)100069
+Table2
+Informationofdatacollectorsandannotators.
+IDof Gender Profession Role Collection Annotation
+participant amount amount
+p1 Male MSstudent/author Datacollection 83,652 94,197
+andannotation
+p2 Male Faculty/author Datacollection 10,545 N/A
+p3 Male Graduatestudent Datacollection 35,760 35,760
+andannotation
+p4 Male Graduatestudent Datacollection 40,647 40,647
+andannotation
+p5 Female Graduatestudent Datacollection 17,350 17,350
+andannotation
+p6 Female Graduatestudent Datacollection 15,509 15,509
+andannotation
+Fig.2. Confusionmatrixofannotationprocess.
+Table3 worry, troll, sexual, bully, neutral etc categories is basically termed
+Summaryofdomainbaseddatacollection. as sentiment detection (Bitto et al., 2023). The problem is to classify
+Data No.of Collection sentimentscorrectlyfromalabeleddataset.consideradocumentinthe
+source comments period
+datasetcontainsmanysentenceswithatotalwordcountof𝑁,whichis
+Facebook 71,429 2022–2023
+denotedby𝐷 where𝑃 isavocabularyof𝐾 words.𝑆 ofthe
+YouTube 42,884 2022–2023 𝑠𝑒𝑛𝑡 𝑐𝑜𝑚𝑡 𝑐𝑎𝑡𝑒𝑔
+Instagram 12,764 2022–2023 𝐷 𝑠𝑒𝑛𝑡 in𝑃 𝑐𝑜𝑚𝑡 representsthecategoryofdifferentsentiments,where𝑟is
+TikTok 52,367 2022–2023 thetotalsentimentcategorylabels.𝐸 istherequiredoutputsentiment
+𝑥
+Likee 24,019 2022–2023 labelforthetestinstance𝑥.
+𝐷 =(𝐵 ,𝐵 ,𝐵 ,𝐵 ,𝐵 ,…,𝐵 ) (1)
+𝑠𝑒𝑛𝑡 1 2 3 4 5 𝑁
+3.3. Problemdefinition
+𝑃 =(𝑉 ,𝑉 ,𝑉 ,𝑉 ,𝑉 ,…,𝐵 ) (2)
+𝑐𝑜𝑚𝑡 1 2 3 4 5 𝐾
+Nowallwehaveanannotatedsentimentdataset,weneedtoknow
+what our problem definition actually is or what we actually want to
+𝑆 =(𝑙 ,𝑙 ,𝑙 ,𝑙 ,𝑙 ,…,𝑙) (3)
+do with the dataset. The task of correctly identifying the polarity of 𝑐𝑎𝑡𝑒𝑔 1 2 3 4 5 𝑟
+a document to some predefined categories such as positive, negative
+Theoutputisrepresentedas:
+or neutral (traditional approach) classes, or in a broader sense to
+happy, sad, angry, love, fun, enthusiasm, boring, disgust, fear, hate, 𝐸 =𝐹 (𝑉,𝑃)𝐷 (4)
+𝑥 𝑚𝑎𝑥 𝑟 𝑟 𝑠𝑒𝑛𝑡
+6"
+7,"Md.S.IslamandK.M.Alam NaturalLanguageProcessingJournal7(2024)100069
+Table4
+Overviewofcategory-wisedatacollection.
+3.4. Balancedataset 3.5. Datapreprocessing
+Whenadataset’sdistributionofexamplesamongitsvariousclasses Comments of the microblogging sites contain both Bangla and
+is noticeably unbalanced, the term ‘‘data imbalance’’ is used (Chawla English punctuation, hashtag (eg.#), emoticon, slang etc and so on
+et al., 2002). In many situations in real life, the issue of imbalanced Chowdhury and Chowdhury (2014). So the raw comments always
+data sets might occur. A learning model’s ability to reliably predict contain irrelevant characteristics and noise, it is very important to
+actual sentiment category may be hampered by this class imbalance. eliminatethemfromthedataset(Aktheretal.,2022).Noisyrawdata
+When one class has much more examples than the other, the data is cannot correctly categorize the actual sentiment this is why prepro-
+imbalanced, which results in models that are biased and predictions cessing of Bangla comments is so important. In this work, we have
+performedtokenization,removalofpunctuation,emoticon,non-Bangla
+thatareincorrectfortheminorityclass.Learningmodelscanproduce
+words,stopwordsremovalandstemmingaspreprocessingsteps.
+more precise predictions for all classes, particularly for the minority
+class,bybalancingthedata.Thisenhancesdecision-makingandguards
+3.5.1. Tokenization
+againstbiasedresults.Toimproveforecasts,addressreal-worldevents,
+During the tokenization process comments are divided into sen-
+and improve decision-making by eliminating prejudice towards the
+tencesandthesentencesaredividedintowords.TheBanglacomment
+dominant class, imbalanced data must be balanced (Chawla et al.,
+‘‘ ’’,[ilikeyourworksverymuch]aftertok-
+2002).
+enizingbecome‘‘ ’’(your),‘‘ ’’(works),‘‘ ’’(i),‘‘ ’’(very),
+‘‘ ’’(like).
+3.4.1. SMOTE
+Bycreatingsyntheticsamplesfortheminorityclass,SMOTE(Syn- 3.5.2. Punctuation,non-Banglawordsandemoticonremoval
+thetic Minority Over-sampling Technique) is an oversampling tech- The commonly used punctuation marks in Bangla are ‘‘ ’’, ‘‘?’’,
+nique used to correct class imbalance. It seeks to boost the dataset’s ‘‘!’’, ‘‘-’’, ‘‘,’’ etc and so on. Punctuation marks and special characters
+representation of the minority class and enhance the effectiveness of and symbols especially ‘‘#’’(hashtags), @, & and braces have been
+machinelearningmodels(Chawlaetal.,2002).Therearemanyvari- excludedfromthedataset.Non-BanglawordsespeciallyEnglishwords
+antsofSMOTEsuchasthefundamentalSMOTE,SMOTENC,SMOTEN, and unnecessary emoticons are also removed from one version of the
+ADASYN,BorderlineSMOTE,KMeansSMOTE,SVM-SMOTEetc(Chawla dataset (Shafin et al., 2020). The comment ‘‘what???
+et al.,2002). But in thiswork, we didnotimplement any specialized ’’,(what???healsoinsultedSheikhHasina)aftertheremoval
+variant of SMOTE rather we used the fundamental SMOTE only. The ofpunctuation,non-Banglawordsandemoticonbecome‘‘
+descriptionofthefundamentalSMOTEisprovidedbelow: ’’,(healsoinsultedSheikhHasina).
+1. Consideramemberofaminorityclass,𝑇 𝑖 . 3.5.3. Stopwordsremoval
+2. From the minority class examples, determine 𝑇 𝑖 ’s 𝑃 closest The function words that are used repeatedly in a language but do
+neighbors.Aparametersetbytheuserdeterminesthevalueof not have any domain based meaning i.e. those words are repeated in
+𝑃. any domain are mainly referred to as stop words (Rahman and Dey,
+3. Randomlyselectoneoftheknearestneighbors,𝑇 . 2018).TherearemanynoteworthystopwordsavailableinBanglasuch
+𝑗
+4. Createasyntheticexample,Enew,byusingthefollowingequa- as ‘‘ ’’(rather), ‘‘ ’’(but), ‘‘ ’’(or), ‘‘ ’’(if), ‘‘ ’’(you), ‘‘ ’’
+tion to interpolate between 𝑇 and 𝑇 : 𝑇 = 𝑇 + (𝑇 − 𝑇) (therefore), ‘‘ ’’(now) etc. We have excluded all stop words from
+𝑖 𝑗 𝑛𝑒𝑤 𝑖 𝑗 𝑖
+𝑏 our developed dataset using the Bangla stop words1 list. The Bangla
+comment ‘‘
+Here,𝑏isarandomlychosenconstantintherange[0,1].Theequation ’’, (don’t understand why the people of Bangladesh watch Indian
+calculatesthedifferencebetween𝑇 𝑖 and𝑇 𝑗 andscalesitby𝑏.Adding serials when there are so many great dramas) become ‘‘
+this scaled difference to 𝑇 creates a new example, 𝑇 , which lies ’’, (don’t understand the people of
+𝑖 𝑛𝑒𝑤
+on the line segment between 𝑇 and 𝑇 . The minority class space is BangladeshIndianserialsmanygreatdramas)afterremovingthestop
+𝑖 𝑗
+effectivelyexpandedbySMOTE’sgenerationofacollectionofsynthetic words.Thestopwords‘‘ ’’(so),‘‘ ’’(whenthereare),‘‘ ’’(why),
+instancesbyrepeatingthisprocessforvariousminorityclassexamples. ‘‘ ’’(watch)havebeenremovedfromthecomment.
+To generate a balanced representation of the classes, these artificial
+instancesaresubsequentlyincludedintheinitialdataset. 1 https://www.ranks.nl/stopwords/bengali
+7"
+8,"Md.S.IslamandK.M.Alam NaturalLanguageProcessingJournal7(2024)100069
+Table5
+Top10frequentn-gramswithoutremovingstopwordsofthedataset.
+3.5.4. Stemming dataset, providing insights into the diversity and vocabulary richness
+Stemming is the process of reducing a word to its base or root of the dataset. Without removing the stop words ‘‘ ’’(no) is the first
+form Chowdhury and Chowdhury (2014). Stemming algorithms aim rankedwordinthedatasethavinganoccurrencefrequencyof31,973
+to remove suffixes from words so that they can be matched with andafterremovingthestopwords‘‘ ’’(good)isthefirstrankedword
+other words that have the same root. For example, the words ‘‘ inthedatasethavinganoccurrencefrequencyof13,461.
+’’, ‘‘ ’’, ‘‘ ’’, ‘‘ ’’, ‘‘ ’’, ‘‘ ’’, ‘‘ ’’, ‘‘ ’’
+allhavethesamerootword‘‘ ’’.Bystemmingthesewords,wecan 3.6.2. Bigram
+match them with other words that have the same root word, such as A bigram is a pair of next-to-one words from a specific passage
+‘‘ ’’or‘‘ ’’.TheBanglacomment‘‘ of text. For 𝑛 = 2, a bigram is an n-gram. In many applications
+’’,(yesterdayiwassaddenedtoseethepictureofthe suchascomputationallinguisticsandNLPbasedworks,thefrequency
+motherlesschildonfacebook)become‘‘ distributionofeverybigraminatextisfrequentlyemployedforaquick
+’’afterstemmingisperformed.Wehaveimplementedstemming statisticalanalysisoftext(Aktheretal.,2022).Atthislevel,wehave
+onourdatasetasafinalpre-processingstep. extracted bigrams from non-stemmed words. The number of bigrams
+utilizing four threshold frequencies are displayed in Table 7. The total
+3.6. Statisticaldatasetvisualizationandanalysis numberoftimestwoconsecutivewordsappearedtogetherinadataset
+isreferredtoasthefrequencyorcountofthatbigram.Wehaveutilized
+Statisticalanalysisisaveryimportantaspectalmostineverysubject 4thresholdfrequencies:20,50,100,and200toobservethebehaviorof
+to get usual observations from experiments. In this section, we have bigramsinthedataset.Thetermthresholdfrequencydescribestheupper
+analyzed various statistical language phenomena on the dataset such boundaryofwhethertoacceptorrejectabigramfromallbigrams.A
+astheusageofn-grams,averagewordlength,characterlevelanalysis, bigramfrequency(count)mustbeatleast20tobeaccepted;otherwise,
+frequencyofcharacters,Zipf’slawandtypetokeninformationrespec- it will be rejected. This is known as the threshold frequency of 20.
+tively. From these analysis, we can have a good understanding about The proposed dataset contains 8463 unique bigrams out of a total of
+thedatasetanditslinguisticsusefulness. 944,682bigramsusingthresholdfrequency20.Whenwehaveincreased
+the threshold frequency to 200, then the total no. of bigrams and no.
+3.6.1. Unigram uniquebigramsdecreasedto131,758and321respectively.Themost
+Ann-gram,alsoknownasaunigraminthedomainsofprobability frequentbigramoftheproposeddatasetis‘‘ ’’(verynice)which
+and computational linguistics, is made up of just one element from a appears4083timestogetherinthedataset.
+particularsampleoftextorspeech(Aktheretal.,2022).Atthislevel,
+non-stemmedunigramsfortheentiredatasethavebeenextractedfrom 3.6.3. Trigram
+thepreprocesseddata.Table5representsalistofthetop10unigrams, A trigram is a grouping of three adjacent words or phrases from
+bigrams and trigrams in the dataset. Any language’s function words a text or speech sample. For 𝑛 = 3, a trigram is an n-gram (Akther
+or stop words are always its most common words. They are crucial etal.,2022).Likebigrams,thefrequencydistributionoftrigramscan
+fordeterminingadataset’squality.Wefoundthat32.84%ofthetotal be useful for a straightforward statistical analysis of text. The same
+tokensinourdatasetarefunctionwords.Wehavetakenoutthestop threshold frequencies have also been utilized to extract trigrams from
+wordsfromoneversionofthedatasetinordertogetthecontentwords. the dataset. Table 8 displays the effect of threshold frequencies on the
+Table 6 lists the top 10 frequently occurring unigrams, bigrams and trigrams. The proposed dataset contains 1875 unique trigrams out of
+trigrams after the stop words have been eliminated. Additionally, we a total of 85,208 trigrams using threshold frequency 20. Interestingly,
+have recorded the total number of unique unigrams present in the when the threshold frequency is increased to 200, the total number of
+8"
+9,"Md.S.IslamandK.M.Alam NaturalLanguageProcessingJournal7(2024)100069
+Table6
+Top10frequentn-gramsafterremovingstopwordsofthedataset.
+Table7
+ThresholdfrequencywiseBigram.
+Threshold No.ofall No.ofall
+frequency bigrams uniquebigrams
+20 494,682 8463
+50 317,844 2442
+100 214,827 926
+200 131,758 321
+Table8
+ThresholdfrequencywiseTrigram.
+Threshold No.ofall No.ofall
+frequency trigrams uniquetrigrams
+20 85,208 1875
+50 39,936 358
+100 23,355 106 Fig.3. UsageofwordsVs.wordlengthofthedataset.
+200 13,425 36
+trigrams is 13,425 and no. of unique trigrams is 36 only. The top 2
+frequenttrigramsoftheproposeddatasetare‘‘ ’’(plzplzplz)
+and‘‘ ’’(feelverygood)whichappear1433and602times
+togetherinthedataset.
+3.6.4. Averagewordlength
+The dataset contains a total of 116,60,683 characters (excluding
+punctuation and spaces), with an average of 5.69 letters per word.
+An average of 4.5 letters are used in each word in everyday English
+text(Dash,2005).BanglawordsarelongerthanEnglishwordsbecause
+theybeginwith11vowels,39consonantsand20allographswhereas
+English words starts with only 5 vowels and 21 consonants (Akther
+etal.,2022).Fig.3plotsthepercentageofwordsusedinourdataset
+versuswordlength.Thetop2occurrencefrequenciesarerecordedfor
+4and5lettersperwordof17.25%and16.69%respectively.Wefound
+that32.84%ofthetotaltokensinourdatasetarefunctionwords.Fig.4 Fig.4. UsageofuniquewordsVs.wordlengthofthedataset.
+isaffectedduetothefrequentuseoffunctionwords.Theaverageletters
+perwordfortheuniquewordsisincreasedto7.84(seeFig.4)where
+wehaverecordedthetop2occurrencefrequenciesfor7and8letters 1to7)wordswherewehaveshownthetop10n-letterwordsinour
+per word of 14.67% and 14.89% respectively. Table 9 describes the
+relationship between the word length and frequency of n-letter (n = dataset.
+9"
+10,"Md.S.IslamandK.M.Alam NaturalLanguageProcessingJournal7(2024)100069
+Table9
+Top10frequentN-letter(n=1to7)wordsofthedataset.
+Table10
+Percentageofoccurrenceofeachletterofthedataset.
+3.6.5. Characterlevelanalysis according to human nature or not. According to Zipf’s law, there is a
+Insteadofconsideringwordsasthebasicunitofanalysis,character- correlationbetweenaword’sfrequency(𝑑)anditsrank(𝑝)inthelist
+level analysis focuses on the individual characters that make up the (ifallthewordsinabigdatasetarelistedinorderoftheirfrequency
+text. By examining individual characters and their context, different ofoccurrence)(ManningandSchutze,1999).AccordingtoZipf’slaw:
+errorsorinconsistenciescanbeidentified,andappropriatecorrections
+canbesuggested(Aktheretal.,2022).
+𝑑∝ 1
+𝑝
+Basedonourdataset,wehavedeterminedthepercentageoftimes
+each Bangla character occurs. The top 5 frequently used characters, For example, this means that the 50th most frequent word should
+according to our dataset, are ‘‘ ’’, ‘‘ ’’, ‘‘ ’’, ‘‘ ’’, ‘‘ ’’ and the least appearwithtwicethefrequencyofthe100thmostfrequentwordand
+frequently used characters are ‘‘ ’’, ‘‘ ’’, ‘‘ ’’, ‘‘ ’’, ‘‘ ’’ respectively. soon.Fig.5depictstheZipf’scurveofthedatasetwhere𝑥and𝑦axis
+Table Table 10 demonstrates the percentage of times each Bangla represents logarithmic rank and frequency of words respectively. The
+character is used in our dataset. A statistical study of the dataset at curveis roughlylinear(see Fig.5),so itisproved thatourdataset is
+the character level reveals that 5.36% of the characters are vowels, holdingtheZipf’slawapproximately.
+45.01% are consonants and 48.79% are allographs. The top 2 most
+frequently used characters are both allographs, they are ‘‘ ’’(Aa-kar)
+3.6.7. Hapaxlegomenaandvocabularygrowth
+and‘‘ ’’(e-kar)covering10.05%and6.90%ofcharactersofthedataset.
+Table12showsthetypetokeninformationofthedataset.Thetotal
+Another character level statistical study on the vocabulary (unique
+number of word types are 165,319 and the number of word types
+wordsofthedataset)havebeenconductedtoobservehowitbehaves.
+occurring once are 108,599. About half of the words in the dataset
+The percentage of occurrence of initial letter of unique words of the
+are referred to as hapax legomena, which appears only once (Akther
+dataset are listed in Table 11. We have noticed that the likelihood of
+etal.,2022).Inourdataset,wehavemorethanhalfwordsbelonging
+the letters ‘‘ ’’, ‘‘ ’’, ‘‘ ’’, ‘‘ ’’, ‘‘ ’’ occurring as the first alphabet is
+tohapaxlegomena.Thevocabularygrowthrateismeasuredas:
+higher than it is for the other letters. The words that starts with the
+alphabet‘‘ ’’covers11.47%wordsofthedataset. W(1)
+𝐺= (5)
+N
+3.6.6. Zipf’slaw Heretheparameters𝐺,𝑊(1)and𝑁 representsthevocabularygrowth
+Itisimpossibletoexpecthumaninspectiontoguaranteethequality rate, the number of word types occurring once and the total number
+ofadatasetwithmillionsofwords.So,Zipf’sdistributionofthedataset of words in the dataset respectively. For our dataset, the vocabulary
+is examined to check whether it is reflecting the vocabulary usage growthrateis(108,599/204,6150)=0.053whichisreasonable.
+10"
+11,"Md.S.IslamandK.M.Alam NaturalLanguageProcessingJournal7(2024)100069
+Table11
+Percentageofoccurrenceofinitialletterofuniquewordsofthedataset.
+Table13
+FeaturevectorsforBOW.
+[3, 1, 1, 2, 0, 0, 0, 0, 0]
+[3, 0, 0, 0, 1, 1, 0, 0, 0]
+[3, 0, 0, 2, 0, 0, 1, 1, 1]
+asdocumentclassification,sentimentanalysisandmanyotherclassifi-
+cationtasks(TabassumandKhan,2019).Thereareseveralwell-known
+metricsforextractingfeaturesfromtextssuchasBOW,TF-IDF,Word
+EmbeddingsandsoonProttashaetal.(2022).
+3.7.1. Bagofwords(BOW)
+BOW is frequently used in NLP that works on the basis of term
+frequencies (Kabir et al., 2023). This is the one of the simplest way
+ofextractingfeaturesfromtexts.ConsideringaBanglasampledataset
+ofthreecommentsas‘‘ ’’,‘‘ ’’,‘‘
+’’,(idonotfeelgood.iamupset.donotmesswithme),
+countingBOWandgetthefeaturesas‘‘ ’’(my):3,‘‘ ’’(good):1,
+Fig.5. Zipf’scurveofthedataset.
+‘‘ ’’(feel):1,‘‘ ’’(no):2,‘‘ ’’(am):1,‘‘ ’’(upset):1,‘‘ ’’(with):
+1,‘‘ ’’(mess):1,‘‘ ’’(do):1,forsimplicitywedonotconsiderthe
+Table12
+steps of the preprocessing. Thus the dataset will produce the feature
+Typetokeninformationofthedataset.
+vectorsforthethreecommentsasinTable13.
+Wordsfrequencycount No.of
+words
+Totalnumberofwordtypes: 165,319 3.7.2. TF-IDF
+Word-typesoccurringonce: 108,599
+ItisthemostwidelyusedfeatureextractionmetricforNLPbased
+Word-typesoccurringTwice: 41,186
+Word-typesoccurring3–50Times: 306,382 classificationtasks(RahmanandDey,2018)whichiscalculatedaccord-
+Word-typesoccurring51–100Times: 123,121 ing to Eq. (8). The number of times a word occurs in a document is
+Word-typesoccurring100–1000Times: 546,685 counted as Term Frequency: 𝑇𝐹 (Eq. (6)) and how important a word
+Word-typesoccurring1000–5000Times: 508,160
+is in a document is measured by the Inverse Document Frequency:
+Word-typesoccurring5000–10000Times: 205,424
+Word-typesoccurringMorethan10000Times: 206,593 𝐼𝐷𝐹 (Eq.(7))(Hassanetal.,2022).Inordertoextractfeaturesfrom
+Bangla comments, we employed the well-known feature extraction
+metric𝑇𝐹𝐼𝐷𝐹 (Term-Frequency-InverseDocumentFrequency).
+3.7. Featureextraction 𝑇𝐹 = T (6)
+K
+Extractingrelevantfeaturesfromtextualdataisanimportantaspect 𝐼𝐷𝐹 =log D (7)
+𝑒 L
+inNLP(RahmanandDey,2018).ModelsbasedonMLcannotdirectly
+deal with data in textual form, so there should be an intermediate
+𝑇𝐹𝐼𝐷𝐹 =𝑇𝐹−𝐼𝐷𝐹 (8)
+process that will bridge the connection between the raw Bangla texts
+dataandtheMLmodelbytransformingtherawtextualdataintosome Eq. (6) stands for 𝑇𝐹 where 𝑇 is the frequency of a word in
+kind of strategic numerical form i.e. by extracting relevant features a comment and 𝐾 demonstrates the total number of words in that
+fromtextsbroadlyknownasfeatureextraction(IslamandAlam,2023a; comment,whileEq.(7)isfor𝐼𝐷𝐹 where𝐷 denotethetotalnumber
+Sharmin and Chakma, 2021). These features can be used further to ofcommentsforSAand𝐿isthenumberofcommentsthatcontainthe
+train ML models in order to perform various classification tasks such concernedword.Therefore𝑇𝐹𝐼𝐷𝐹 isdeterminedusingEq.(8).
+11"
+12,"Md.S.IslamandK.M.Alam NaturalLanguageProcessingJournal7(2024)100069
+Fig.6. WordembeddingusingCBOW. Fig.7. WordembeddingusingSkipgram.
+3.7.3. TF-IDF-ICF anotherpre-trainedmodeldevelopedbyGoogleAIworksonthebasis
+The term 𝐼𝐶𝐹 stands for Inverse Class Frequency introduced by oftransformersandattentionmechanism(Bhattacharjeeetal.,2022).
+WangandZhang(2010)whichiscalculatedaccordingtoEq.(9): We have utilized different hybrid feature extraction techniques
+in this work. Fig. 8 briefly describes the process of feature extrac-
+P
+𝐼𝐶𝐹 =log 𝑒 1+ Q (9) tion using the hybrid method skipBangla-BERT method. Bangla-BERT
+(BanglaBidirectionalEncoderRepresentationsfromTransformers)has
+𝑇𝐹×𝐼𝐷𝐹×𝐼𝐶𝐹 =𝑇𝐹−𝐼𝐷𝐹−𝐼𝐶𝐹 (10) two types of encoder representation, one is Bangla-BERT base (12
+encoders)andtheotherisBangla-BERTlarge(24encoders).Wehave
+Here𝑃 denotesthenumberoftotalcategoriesand𝑄isthenumberof utilizedthepre-trainedBangla-BERTbasemodel2 alongwiththeSkip-
+categoriesthatcontaintheconcernedword.Therefore𝑇𝐹×𝐼𝐷𝐹×𝐼𝐶𝐹 gramshallowneuralnetworkmodeltogether.Thepre-trainedBangla-
+ismeasuredbyEq.(10). BERT base consists of 12 layers, 768 hidden layers, 12 self attention
+headsand110milliontotalnumberofparameters(Bhattacharjeeetal.,
+3.7.4. Wordembeddings 2022) whereas Skipgram consists of a shallow neural network of 1
+Word embedding is a vector based feature extraction metric used input layer, 1 projection or hidden layer and 1 output layer (Rafat
+in NLP where each word is converted into a fixed sized vector of et al., 2019). The pre-trained Bangla-BERT base model works on the
+real numbers (Sumit et al., 2018). Words are represented in a high basis of two mechanisms namely masked language modeling (MLM)
+dimensionalspaceusingwordembeddingwheretheproximityofsim- and next sentence prediction (NSP) (Bhattacharjee et al., 2022). The
+ilar words is very high, in fact the similar words together form a first token of every sequence is represented by a special token ⟨CLS⟩
+cluster of words. It can be implemented using Word2Vec, FastTest or andforseparatingeachsentencesanotherspecialtoken⟨SEP⟩isused.
+GloVe methods based on the mechanism CBOW or skipgram (Sumit InFig.8,wedenotetheinputmaskedvectors,inputembeddingsand
+etal.,2018).Table14describesthegenerationprocessofthetraining embedding layers as 𝐵𝑊, 𝐵𝑡 and 𝐸 respectively. Let consider two
+𝑖 𝑖 𝑖
+samplesforwordembeddings.TheCBOWmodellearnsthroughcontext consecutive dummy sentences ‘‘ ’’, ‘‘ ’’(very nice.
+words (Camacho-Collados and Pilehvar, 2018) and tries to predict thisisveryserious)willbecome⟨CLS⟩⟨‘‘ ’’⟩⟨‘‘ ’’⟩⟨SEP⟩⟨‘‘ ’’⟩
+the target word (Fig. 6) whereas skipgram model tries to predict its ⟨‘‘ ’’⟩ ⟨‘‘ ’’⟩. The masked input representation of the sentences
+neighbors (context words) using the current word (Fig. 7). The word willpassthroughthe12encodersofthepre-trainedmodelandbuiltby
+embedding models are based on shallow neural networks of input aggregatingthecorrespondingtokenembeddings,segmentembeddings
+layer, projection or hidden layer and an output layer with a softmax andpositionembeddingsrespectively(Bhattacharjeeetal.,2022).Thus
+activation.HereDisthenumberofwordsinthevocabularyandPis the encoders will generate a global padded embeddings for all the
+thesizeoftheembeddingvector(seeFigs.6and7). tokens. The next sequential layer is the concatenation layer having
+Sofar,wehavediscussedtheprosandconsoftheWord2Vecmodel a feed forward neural network that will generate the final version
+that deals with words, a common problem with this approach is the of embedded vectors from the end of Bangla-BERT base model. The
+out-of-vocabulary(OOV)wordsthatitcannothandle.So,anextension outputoftheconcatenatedlayerwillbetheinputofthenextsequential
+of the Word2Vec model is introduced further to solve this issue and Skipgramlayerwhichwillfurtherprojectedandoutputa1*768vectors
+facilitatingtheadvantageofmorphologicalanalysisoncharacterlevel offinalembeddingsforeachcommentinthedataset.
+n-grams,itisknownasFastTextmodelwhichcanalsobeimplemented
+usingCBOWorSkipgram(Rafatetal.,2019). 3.8. Banglasentimentanalysismodel
+The mechanism is same with a slight change in the input layer
+instead of pure words it uses character n-grams to fit the neural net- ForperformingsentimentanalysisonBangla,wehaveimplemented
+work. Table 15 describes the generation process of character n-grams Bernoulli Naive Bayes (BNB), Decision Tree (DT), Logistic Regression
+forFastTextmodel.Forexampletheword‘‘ ’’(love)afterbreak- (LR), K-Nearest Neighbors (KNN), Support Vector Machine (SVM) as
+ing into Bangla characters (vowels, consonants and their short forms MLmodels,RandomForest(RF),XGboost(XGB),GradientBoost(GB)
+i.e.karandfola[allographs])willbecome‘‘ + + + + asELmodelsandRecurrentNeuralNetwork(RNN),LongShortTerm
++ + + ’’ considering the length of the character n-gram as Memory (LSTM), Bidirectional Long Short Term Memory (Bi-LSTM),
+3, the produced n-grams are ‘‘ ’’, ‘‘ ’’, ‘‘ ’’, ‘‘ ’’, ‘‘ ’’, ‘‘ ’’, ConvolutionalNeuralNetwork(CNN)asDLmodelsandCNN-BiLSTM
+‘‘ ’’ and ‘‘ ’’. Instead of relying on context words like Word2Vec asahybridDLmodel.Exceptthehybridmodel,alltheotheralgorithms
+and FastText, another word embedding model called GloVe (Global are base algorithms. In this section we will describe the hybrid CNN-
+Vector)worksbasedonglobaldatasetstatisticsandcreatefixedsized BiLSTMmodel.ThearchitectureoftheCNN-BiLSTMmodelisdepicted
+vectors using a co-occurrence matrix (Cerqueira et al.). Bangla-BERT
+(Bangla Bidirectional Encoder Representations from Transformers) is 2 https://huggingface.co/sagorsarker/bangla-bert-base
+12"
+13,"Md.S.IslamandK.M.Alam NaturalLanguageProcessingJournal7(2024)100069
+Fig.8. FeatureextractionusingskipBangla-BERTmechanism.
+Table14
+Trainingsamplesgenerationprocessforwordembeddingsusingwindowsize5.
+Table15
+Charactern-gramgenerationprocessofFastTextmodel.
+Fig.9. ArchitectureoftheCNN-BiLSTMmodel.
+in Fig. 9. It consists of six consecutive layers such as the input layer, size dense vector of 100 (𝑚𝑎𝑥 𝑙𝑒𝑛𝑔𝑡ℎ). 𝑀𝑎𝑥 𝑙𝑒𝑛𝑔𝑡ℎ is the size of
+convolutionallayer,maxpoolinglayer,bidirectionalLSTMlayer,fully the word vectors. The 𝑖𝑛𝑝𝑢𝑡 𝑙𝑒𝑛𝑔𝑡ℎ parameter specifies the length of
+connecteddenselayerandtheoutputlayer. the input sequences (number of words). The second layer is a one-
+The first layer is an embedding layer (input layer), it is generally dimensional convolutional layer with 128 filters and a 𝑘𝑒𝑟𝑛𝑒𝑙 𝑠𝑖𝑧𝑒
+used to convert the integer encoded word indices to dense vectors. of 5. The activation function used is 𝑅𝑒𝐿𝑈 (Rectified Linear Unit),
+It takes the input sequence and converts each word index to a fixed whichintroducesnon-linearitytothemodel.Thethirdlayeristhemax
+13"
+14,"Md.S.IslamandK.M.Alam NaturalLanguageProcessingJournal7(2024)100069
+pooling layer with a 𝑝𝑜𝑜𝑙 𝑠𝑖𝑧𝑒 of 4. It is used to reduce the spatial Table16
+dimensions of the data and capture the most important features from Splitthedatasetintotrainingandtestsetsbasedon15categories.
+theconvolutionallayer.ThefourthlayercontainsaBidirectionalLSTM Category Totalsamples Trainingset Testset
+(Long Short-Term Memory) with 64 units (32 forward memory units Love 56,631 45,305 11,326
+and32backwardmemoryunits).BidirectionalLSTMsprocesstheinput Enthusiasm 37,965 30,372 7593
+Happy 26,596 21,277 5319
+sequenceinbothforwardandbackwarddirections,allowingthemodel
+Fun 24,351 19,481 4870
+tocapturecontextualinformationfrombothsidesofthesequence.The Surprise 3501 2801 700
+𝑑𝑟𝑜𝑝𝑜𝑢𝑡 value of 0.2 and 𝑟𝑒𝑐𝑢𝑟𝑟𝑒𝑛𝑡_𝑑𝑟𝑜𝑝𝑜𝑢𝑡 of 0.2 are used to apply Relief 765 612 153
+dropout regularization to the LSTM layer to prevent overfitting. The Angry 27,054 21,644 5410
+Sad 6101 4881 1220
+fifthlayeristhefully-connectedlayerwhereeachneuronisconnected
+Sexual 5854 4684 1170
+to every neuron in the previous layer, and each connection has its Disgust 3888 3111 777
+own weight. Thus, it is very expensive in terms of memory (weights) Boring 2494 1996 498
+and computation (connections). This layer flattens the input feature Worry 1810 1448 362
+Fear 1442 1154 288
+representationsintoafeaturevectorandperformsthefunctionofhigh-
+Hate 1083 867 216
+levelreasoning.Thislayerfunctionsby𝑠𝑜𝑓𝑡𝑚𝑎𝑥activation.Theoutput
+Neutral 3928 3143 785
+layer is responsible for providing the prediction for test instance to Total 203,463 162,776 40,687
+either any sentiment category from 15 predefined categories. So, in
+the output layer, there are 15 channels available where each channel
+Table17
+corresponds to a predefined sentiment category. Section 4 describes
+Splitthedatasetintotrainingandtestsetsbasedon3categories.
+more about the numerical details of different layers of CNN-biLSTM
+Category Totalsamples Trainingset Testset
+modelinbrief.
+Positive 149,809 119,848 29,961
+Negative 49,726 39,745 9981
+4. Experimentalresultsanalysisanddiscussion Neutral 3928 3143 785
+Total 203,463 162,776 40,687
+As datasets and resources are the preliminary obstacle for dealing
+withBanglaNLPbasedworks,sodatasetistheprimeconcernwhenwe
+are dealing with sentiment analysis on Bangla language (Kabir et al.,
+on Bangla, we have implemented Bernoulli Naive Bayes (BNB), Deci-
+2023; Nafisa et al., 2023). So, the principle target of this work is to sion Tree (DT), Logistic Regression (LR), K-Nearest Neighbors (KNN),
+developanewcomprehensivesentimentdatasetforBanglalanguage. Support Vector Machine (SVM) as ML models, Random Forest (RF),
+According to our goal, we have developed a large Bangla sentiment XGboost(XGB),GradientBoost(GB)asELmodelsandRecurrentNeural
+datasetof203,463comments.Wehaveexaminedtheproposedworkby Network(RNN),LongShortTermMemory(LSTM),BidirectionalLSTM
+usingPythonlanguage(Integrateddevelopmentenvironment:Jupyter (Bi-LSTM), Convolutional Neural Network (CNN) as DL models and
+Notebook, Google Colab) with device specifications: Processor — In- CNN-BiLSTMasahybridDLmodel.Inthissection,wewilldescribethe
+tel(R)Core(TM)i5-7200UCPU@2.50GHz2.71GHz,RAM-8.00GB parametertuningprocessforthebestfitmodel,experimentalresultsof
+(7.90 GB usable), System type — 64-bit operating system, x64-based differentalgorithms,theircomparisons,differentfindingsetc.
+processor, OS — Windows 10 Pro edition. To observe its baseline
+evaluation we have implemented different machine learning (ML), 4.1. Splitthedataset
+ensemblelearning(EL)anddeeplearning(DL)algorithms.Toevaluate
+the performance of the proposed Bangla sentiment analysis models, The proposed dataset contain a total of 203,463 comments from
+we have used several evaluation metrics such as Accuracy, Precision, social media. We split our dataset into 80% for training dataset and
+Recall,andF1-score.Theyareformulatedasfollows: 20%fortestdataset.Theoverviewofthedistributionoftrainingand
+𝑇𝑃+𝑇𝑁 test sets based on 15 and 3 categories are shown in Tables 16 and
+𝐴𝑐𝑐𝑢𝑟𝑎𝑐𝑦= 𝑃+𝑁 (11) 17respectively.Wehavetousethetrainingdatasetstotraindifferent
+learningmodelssothattheycanpredictunknowninstancesaccording
+𝑇𝑃
+𝑃𝑟𝑒𝑐𝑖𝑠𝑖𝑜𝑛= (12) to their training, and to know about how well the models are being
+𝑇𝑃+𝐹𝑃
+trained, we have to use the test dataset to measure its performance
+𝑇𝑃 through different metrics such as precision, recall, f1-score, accuracy
+𝑅𝑒𝑐𝑎𝑙𝑙= (13)
+𝑇𝑃+𝐹𝑁 andsoon.
+2−𝑃𝑟𝑒𝑐𝑖𝑠𝑖𝑜𝑛−𝑅𝑒𝑐𝑎𝑙𝑙
+𝐹×𝑚𝑒𝑎𝑠𝑢𝑟𝑒= (14) 4.2. CNN-BiLSTMmodel
+𝑃𝑟𝑒𝑐𝑖𝑠𝑖𝑜𝑛+𝑅𝑒𝑐𝑎𝑙𝑙
+Where,
+The architecture of the CNN-BiLSTM model is depicted in Fig. 9.
+TP:correctpositiveprediction,
+In this section we will briefly describe about the parameters setting,
+FP:incorrectpositiveprediction,
+experimentalperformanceofdifferentlayersandfinaloutcomes.
+TN:correctnegativeprediction,
+FN:incorrectnegativeprediction, 4.2.1. Settingparameters
+P:TP+FP, Theinputlayercontainthewordembeddingvectorsofafixedsize.
+N:TN+FN. So, a question can be arisen that what will the 𝑚𝑎𝑥 𝑙𝑒𝑛𝑔𝑡ℎ of each
+Classification accuracy refers to the ratio of correct predictions embedding vector? We have tuned this parameter (𝑚𝑎𝑥 𝑙𝑒𝑛𝑔𝑡ℎ). The
+to total number of predictions made by the built model (Eq. (11)). impact of max length parameter on CNN-BiLSTM model is given in
+Precision is the ratio of true positives to the true positives and false Table 18. For max length tuning, we have taken the values of max
+positives prediction (Eq. (12)). Recall is defined as the ratio of true lengthas32,64,100,128and256.Theexperimentalresultsshowthat
+positives to the true positives and false negatives (Eq. (13)). F1-score thehighesttrainingaccuracy(0.95)andvalidationaccuracy(0.93)as
+or F-measure is the balance measure to express the performance in well as the lowest training loss (0.35) and validation loss (0.36) are
+a single quantity. It is the harmonic mean (Eq. (14)) of precision foundwhenmaxlengthis100.Therefore,weset100asthevaluefor
+and recall (Prottasha et al., 2022). For performing sentiment analysis 𝑚𝑎𝑥𝑙𝑒𝑛𝑔𝑡ℎ.
+14"
+15,"Md.S.IslamandK.M.Alam NaturalLanguageProcessingJournal7(2024)100069
+Table18 Table22
+TheimpactofmaxlengthonCNN-BiLSTMmodel. ParametersofCNN-BiLSTMmodelwiththeiroptimalmeasurements.
+Max Training Validation Training Validation Parameter Measurement/Value
+length accuracy accuracy loss loss
+Maxlength 100
+32 0.87 0.87 0.47 0.43 Conv1D(filters) 128
+64 0.91 0.89 0.41 0.39 Conv1D(kernelsize) 5
+100 0.95 0.93 0.35 0.36 MaxPooling1D(poolsize) 4
+128 0.90 0.90 0.40 0.44 Bi-LSTMmemoryunits 64
+256 0.88 0.91 0.44 0.46 Batchsize 32
+Learningrate 2.5e−3
+Dropout 0.2
+Table19 Activationfunction ReLU
+TheimpactoflearningrateonCNN-BiLSTMmodel. Predictivefunction Softmax
+Learning Training Validation Training Validation Lossfunction Sparsecategorical
+rate accuracy accuracy loss loss cross-entropy
+Optimizer Adam
+1e−2 0.85 0.85 0.58 0.51 Metrics Accuracy
+1.5e−2 0.88 0.84 0.51 0.54 Epochs 500
+2e−3 0.92 0.89 0.47 0.45
+2.5e−3 0.96 0.94 0.40 0.39
+3e−2 0.89 0.90 0.48 0.43
+3.5e−3 0.90 0.88 0.46 0.42
+Table 22 illustrates the parameters of CNN-BiLSTM model with
+theiroptimalmeasurements.Theone-dimensionalconvolutionallayer
+Table20 contains 128 filters and a kernel size of 5, the pool size of the one
+TheimpactofbatchsizeonCNN-BiLSTMmodel. dimensional max pooling layer is 4, the total memory units in the
+Batch Training Validation Training Validation bidirectional LSTM layer is 64 having a dropout of 0.2 to prevent
+size accuracy accuracy loss loss overfitting. The activation and predictive functions are ReLU (Recti-
+5 0.91 0.90 0.62 0.65 fied Linear Unit) and Softmax respectively. Sparse categorical cross-
+6 0.92 0.89 0.65 0.63
+entropyisthelossfunction,adamistheoptimizerandaccuracyisthe
+7 0.92 0.90 0.60 0.55
+performancemetricsforCNN-BiLSTMmodel.
+8 0.93 0.92 0.57 0.58
+30 0.95 0.93 0.57 0.54
+32 0.96 0.94 0.53 0.54 4.2.2. AnalysisofdifferentlayersinCNN-BiLSTMmodel
+Fig.9depictsthearchitectureoftheproposedCNN-BiLSTMmodel.
+Thefirstlayerisanembeddinglayer(inputlayer),itisgenerallyused
+Table21
+TheimpactofepochsonCNN-BiLSTMmodel. toconverttheintegerencodedwordindicestodensevectors.Ittakes
+Epochs Training Validation Training Validation theinputsequenceandconvertseachwordindextoafixedsizedense
+accuracy accuracy loss loss vectorof100(maxlength).Thesecondlayeristheconvolutionallayer
+200 0.84 0.81 0.71 0.68 with 128 filters and a kernel size of 5. The activation function used
+300 0.87 0.82 0.69 0.61 is ReLU (Rectified Linear Unit), which introduces non-linearity to the
+400 0.92 0.85 0.58 0.60 model.Thekernelweightsoftheinitial16filtersoftheconvolutional
+500 0.95 0.93 0.42 0.45
+layerareshowninFig.10.Thechangeintheweightsofthekernelin
+600 0.95 0.93 0.46 0.45
+700 0.95 0.92 0.49 0.47 the first16consecutivefilters arerandom. Theweights inthe output
+channel1changesdrastically,theweightvaluestartsfrom0.038and
+gradually decreases to negative values and then again increases to
+0.084. Again in the output channel 2 of the convolutional layer, the
+Inasimilarfashiontheexperimentalresultsshowthatthe𝑙𝑒𝑎𝑟𝑛𝑖𝑛𝑔
+initial weight value is −0.02, further it decreases more up to weight
+𝑟𝑎𝑡𝑒 of 2.5e−3 is the best fitted value for CNN-BiLSTM model. The
+value −0.043, then again the value increased to 0.046. The final
+impact of 𝑙𝑒𝑎𝑟𝑛𝑖𝑛𝑔 𝑟𝑎𝑡𝑒 is given in Table 19. It produces a training
+weight values are all positive on the initial 7 output channels of the
+accuracyof0.96andvalidationaccuracyof0.94whichoutperformthe
+convolutionallayerwhilefor8th,9th,11thand16thoutputchannels
+others.
+areallnegativeweights.Fig.11shows thekernelweightsadaptation
+Wehavealsotunedthe𝑏𝑎𝑡𝑐ℎ𝑠𝑖𝑧𝑒parameterfortheproposedCNN- schemes of final 16 output channels of the convolutional layer. The
+BiLSTM model. The total number of training samples those are used 113thoutputchanneloftheconvolutionallayerstartswithapositive
+inoneepochisreferredtoas𝑏𝑎𝑡𝑐ℎ𝑠𝑖𝑧𝑒(Alametal.,2017).Table20 weight0.043whichfinallyadaptsto−0.008.The128thoutputchannel
+brieflydescribestheimpactofbatchsizeonCNN-BiLSTMmodel.For starts with a positive weight 0.058 and then drastically fluctuates to
+thesakeof𝑏𝑎𝑡𝑐ℎ𝑠𝑖𝑧𝑒tuning,wehavetakenthevaluesof𝑏𝑎𝑡𝑐ℎ𝑠𝑖𝑧𝑒as −0.06, then again rapidly increases to 0.039, then again decreases to
+5,6,7,8,30and32.Forthesmallvaluesof𝑏𝑎𝑡𝑐ℎ𝑠𝑖𝑧𝑒𝑠(5,6,7and 0.031andfinallystablestoweightvalue0.069.Thethirdlayeristhe
+8), the training and validation accuracy’s are slightly lower while for maxpoolinglayerwithapoolsizeof4.Itisusedtoreducethespatial
+thelargevalues(30and32)thetrainingandvalidationaccuracy’sare dimensions of the data and capture the most important features from
+slightlybetter.Wehaverecordedthebestperformancewith𝑏𝑎𝑡𝑐ℎ𝑠𝑖𝑧𝑒 theconvolutionallayer.
+32andsetitasouroptimalvaluefor𝑏𝑎𝑡𝑐ℎ𝑠𝑖𝑧𝑒. The activation status of the initial and final 16 filters of the max
+Epoch is another hyper-parameter that needs to be tuned. Epoch pooling layer in CNN-BiLSTM model are shown in Figs. 12 and 13
+canalsobetermedasiterationorcycle.TheimpactofepochsonCNN- respectively.Activationvaluesforsomeofthechannelsarezero(chan-
+BiLSTMmodelisshowninTable21.Forthetuningpurposeofno.of nels1,4,5,7,10,11,13,14,16,113,118,119,121,122,124,127
+epochs,wehaveconsideredthevaluesas200,300,400,500,600and and128)while0.0289,0.001925and0.01878aretheactivationvalues
+700. For small values of epochs (200, 300 and 400) the training and forchannels2,15and126respectively.So,thespatialdimensionsare
+validationaccuracy’sareslightlylowerwhileforthelargevalues(500, being reduced to a great extent compared to the convolutional layer.
+600and700)thetrainingandvalidationaccuracy’sareslightlybetter ThefourthlayercontainsaBidirectionalLSTM(LongShort-TermMem-
+butsame.Theaccuracydidnotincreaseafter500epochs.So,wehave ory)with64units(32forwardmemoryunitsand32backwardmemory
+settheepochsas500asoptimalvalue. units).BidirectionalLSTMsprocesstheinputsequenceinbothforward
+15"
+16,"Md.S.IslamandK.M.Alam NaturalLanguageProcessingJournal7(2024)100069
+Fig.10. KernelweightsofConvolutionallayerinCNN-BiLSTMmodel(initial16filters).
+Fig.11. KernelweightsofConvolutionallayerinCNN-BiLSTMmodel(final16filters).
+and backward directions, allowing the model to capture contextual where each channel corresponds to a predefined sentiment category.
+informationfrombothsidesofthesequence.Thedropoutvalueof0.2 Fig.15depictstheactivationstatusofthefullyconnecteddenselayer
+andrecurrent_dropoutof0.2areusedtoapplydropoutregularization fortheproposedCNN-BiLSTMmodel.
+totheLSTMlayertopreventoverfitting.Thebriefgraphicaloverview
+of the memory units of the bidirectional LSTM layer in CNN-BiLSTM 4.3. Experimentalresultsanalysis
+model is shown in Fig. 14. The fourth and final layer is the fully
+connecteddenselayerthatisresponsibleforprovidingtheprediction The proposed work mainly focuses on creating a comprehensive
+for test instance to either any sentiment category from 15 predefined dataset for Bangla SA and discovering an efficient feature extrac-
+categories. So, in the output layer, there are 15 channels available tion metric, then apply various ML, EL and DL algorithms and make
+16"
+17,"Md.S.IslamandK.M.Alam NaturalLanguageProcessingJournal7(2024)100069
+Fig.12. ActivationstatusofMaxpoolinglayerinCNN-BiLSTMmodel(initial16filters).
+Fig.13. ActivationstatusofMaxpoolinglayerinCNN-BiLSTMmodel(final16filters).
+a comparative analysis among them to find the optimal model as CBOW+Skipgram, GloVe+CBOW, GloVe+Skipgram, GloVe+CBOW+
+well as feature metric. Table 23 describes the proposed dataset at Skipgram, Bangla-BERT+CBOW, skipBangla-BERT, Bangla-BERT+
+a glance. In this work, we have developed total 21 different hy- CBOW+Skipgram and implemented ML, EL and DL algorithms to
+brid feature extraction techniques such as BOW+2-Gram, BOW+3-
+evaluate them. In this work, we have implemented Bernoulli Naive
+Gram, TF-IDF+2-Gram, TF-IDF+3-Gram, TF-IDF-ICF+2-Gram, TF-IDF-
+Bayes (BNB), Decision Tree (DT), Logistic Regression (LR), K-Nearest
+ICF+3-Gram, Word2Vec+CBOW(gensim), Word2Vec+Skipgram (gen-
+sim), Word2Vec+CBOW+Skipgram (gensim), Word2Vec+CBOW (ten- Neighbors(KNN),SupportVectorMachine(SVM)asMLmodels,Ran-
+sorflow), Word-2Vec+Skipgram (tensorflow), Word2Vec+CBOW+ domForest(RF),XGboost(XGB),GradientBoost(GB)asELmodelsand
+Skipgram(tensorflow),FastText+CBOW,FastText+Skipgram,FastText+ Recurrent Neural Network (RNN), Long Short Term Memory (LSTM),
+17"
+18,"Md.S.IslamandK.M.Alam NaturalLanguageProcessingJournal7(2024)100069
+Fig.14. MemoryunitsofBidirectionalLSTMlayerinCNN-BiLSTMmodel(initialandfinal4memoryunitsforbothforwardandbackwardsteps).
+Thebriefoverviewofthecategory-wisedatacollectionisgivenin
+Table 4 that shows the developed Bangla sentiment dataset is imbal-
+ancedwhichcangenerateoverfittedresultsindifferentlearningmod-
+els. So, we have used the synthetic minority oversampling technique
+(SMOTE)tobalanceourdatasetaswellasgetridofthisoverfittingsitu-
+ation.Table24demonstratestheeffectofdifferentmodelperformance
+after balancing the dataset. For both 15 and 3 sentiment categories,
+BNBhastheworstresultscomparedtootheralgorithmswhileSMOTE
+significantly improves its accuracy from 57.91% to 66.85% (15 cate-
+gories)and75.26%to83.31%(3categories).FromtheMLdomainSVM
+outperformstheother4algorithmsforboth15and3categoriesalong
+withandwithoutSMOTE.ResultsfromMLdomainalgorithmswithout
+SMOTEshowthat15categoriesprovidebetterresultsthan3categories
+in DT, LR and SVM algorithms while BNB and KNN provide better
+results with respect to 3 categories. But after balancing the dataset
+Fig.15. ActivationstatusoffullyconnecteddenselayerinCNN-BiLSTMmodel.
+usingSMOTE,allthemodelperformanceexceptDTshowthatresults
+of 3 categories are better. From the EL domain RF outperforms the
+other2algorithmsforboth15and3categoriesalongwithandwithout
+Bidirectional LSTM (Bi-LSTM), Convolutional Neural Network (CNN)
+SMOTE.TheresultsofallthreemodelswithSMOTEfromELhavebeen
+asDLmodelsandCNN-BiLSTMasahybridDLmodel. increasedsignificantly.SMOTEsignificantlyimprovestheaccuracyof
+18"
+19,"Md.S.IslamandK.M.Alam NaturalLanguageProcessingJournal7(2024)100069
+Fig.16. Precisionscoresoftheimplementedalgorithms.
+Table23 inboldsigns.AmongMLalgorithmsbasedon15sentimentcategories,
+Theproposeddatasetataglance. SVM (classification accuracy 84.88%) outperforms all other methods
+Feature Measurement/Result Comment using skipBangla-BERT while EL and DL algorithms achieved high-
+Datasetsize 203,463 Moderatelygood est accuracy 85.77% (Bangla-BERT+CBOW+Skipgram) and 90.24%
+Totalno.of 204,6150 Good skipBangla-BERT using RF and the hybrid model CNN-BiLSTM. The
+words feature metric skipBangla-BERT performs better in most of the cases
+Totalno.of 116,60,683 Good comparedtotheotherfeaturemetrics.So,wehaveshowntwoseparate
+characters tables to show the best results found from this feature metric. The
+Vocabularysize 165,319 Good obtainedresultsfor15and3categoriesusingskipBangla-BERTfeature
+Dataannotation 94.67% Accuracy metric are summarized and shown in Tables 27 and 28 respectively.
+quality? ExaminingskipBangla-BERTmechanismon15sentimentcategories,it
+Datasetbalance? No NotGood is observed that SVM, RF and CNN-BiLSTM model achieved the best
+No.ofcategories 15and3 Coveringmore results of 84.88%, 85.34% and 90.24% accuracy from ML, EL and
+considered sentiments DL doamins respectively. In case of the results obtained based on 3
+Functionwords 32.84% Good sentiment categories (see Tables 26 and 28): SVM, XGB and CNN-
+Top10unigrams Allare Asexpected BiLSTMacquiredhighestaccuracy92.37%,92.55%and95.71%from
+stopwords ML,ELandDLrespectivelyusingthehybridfeatureextractionmethod
+Averageword 5.69 N/A skipBangla-BERT. The TF-IDF-ICF also performed well and obtained
+length better results than traditional TF-IDF. The experimental results show
+Averageunique 7.84 N/A thatSkipgramoutperformsCBOW(observeTables25and26).
+wordlength To measure the performance of the implemented algorithms, we
+Zipf’slaw Roughlyfollow Good haveconsideredthecommonlyusedfeaturemetricssuchasprecision,
+Hapaxlegomina Morethanhalf Asexpected recall,f1-scoreandaccuracy.Precisionistheratiooftruepositivesto
+ofthedataset thetruepositivesandfalsepositivesprediction(Eq.(12)).Theprecision
+Vocabulary 0.053 Good scores of all the implemented algorithms are shown in Fig. 16. SVM
+growthrate andCNN-BiLSTMmodelsachievedthehighestprecisionscoreof0.96
+whereas XGB and CNN acquired 2nd highest precision score of 0.94
+and LR obtained 0.93. These 5 models are classifying unknown test
+instancesmorepreciselythantheothers.Theaverageprecisionscores
+RFfrom80.98%to85.77%and80.13%to91.16%for15and3cate-
+forDL,ELandMLdomainsare0.92,0.90and0.85respectively.From
+goriesrespectively.FromtheDLdomainCNN-BiLSTMoutperformsthe
+theimplementedalgorithmsKNNproducedtheworstprecisionscoreof
+other4algorithmsforboth15and3categoriesalongwithandwithout
+0.76.Recallisdefinedastheratiooftruepositivestothetruepositives
+SMOTE.ThehybridmodeloutperformsallthealgorithmsfromML,EL
+andfalsenegatives(Eq.(13)).Fig.17depictstherecallscoresofallthe
+and DL and achieves an accuracy of 95.71% with SMOTE. From the
+implementedalgorithms.LSTMgotthehighestrecallvalueof0.99and
+aboveresultsanalysis,itisobservedthatthereisarelationshipbetween
+CNN, CNN-BiLSTM and RNN obtained 2nd highest recall of 0.98 and
+thenumberofcategoriesandthemodelperformance.Letthenumber
+RFobtained0.94.Veryhighprecisionandrecallvaluesalmostnearto
+ofcategoriesandthemodelperformancebecandprespectively.The
+1isdesirable.Itprovestheefficiencyandeffectivenessofthetrained
+relationshipbetweenthistwoparametersareasfollows:
+models.TheaveragerecallvaluesforDL,ELandMLdomainsare0.98,
+𝑝∝ 1 0.93 and 0.86 respectively. As like the value of precision, KNN also
+𝑐
+produced the worst recall score of 0.82. F1-score or F-measure is the
+Whenthenumberofcategoriesincreasesto15categories,theperfor- balancemeasuretoexpresstheperformanceinasinglequantity.Itis
+manceofthemodeldecreasesandviceversa.So,for3categories,the theharmonicmeanofprecisionandrecall(Eq.(14)).F1-scoresofall
+performanceofmostmodelsisbetterthanfor15categoriesscenario. the implemented algorithms are shown in Fig. 18. The hybrid model
+The obtained results of applied algorithms using 21 different hy- CNN-BiLSTM obtained the highest f1-score of 0.96 whereas CNN got
+brid feature metrics based on 15 and 3 categories are shown in Ta- the2ndhighestf1-scoreof0.95andBi-LSTMandSVMachieved0.94.
+bles25and26respectively.Thebestachievedresultsarehighlighted Theaveragef1-scoresfromDL,ELandMLdomainsare0.94,0.91and
+19"
+20,"Md.S.IslamandK.M.Alam NaturalLanguageProcessingJournal7(2024)100069
+Table24
+Effectofdifferentmodelperformanceafterbalancingthedataset.
+Domain Algorithm Accuracywithout Accuracywith Accuracywithout Accuracywith
+SMOTEfor SMOTEfor SMOTEfor SMOTEfor
+15-categories 15-categories 3-categories 3-categories
+(%) (%) (%) (%)
+BNB 57.91 66.85 75.26 83.31
+DT 78.15 84.37 76.89 83.21
+ML LR 80.12 83.77 78.34 88.74
+KNN 59.89 72.69 69.95 81.58
+SVM 80.52 84.88 79.58 92.37
+RF 80.98 85.77 80.13 91.16
+EL XGB 79.47 83.59 79.92 92.55
+GB 75.67 84.91 80.03 91.87
+RNN 80.19 88.91 82.17 93.14
+LSTM 81.11 86.90 83.23 94.37
+DL Bi-LSTM 81.73 85.96 82.65 94.68
+CNN 80.38 88.33 82.91 94.55
+CNN-BiLSTM 82.16 90.24 83.64 95.71
+Table25
+Obtainedresultsofappliedalgorithmsusingdifferentfeatureextractiontechniquesbasedon15sentimentcategories.
+Feature Accuracy(%)
+BNB DT LR KNN SVM RF XGB GB RNN LSTM Bi-LSTM CNN CNN-
+BiLSTM
+BOW+2-Gram 61.13 73.25 74.51 39.78 77.63 80.31 79.88 80.03 N/A N/A N/A N/A N/A
+BOW+3-Gram 61.33 73.29 74.50 39.91 77.67 80.23 79.87 79.98 N/A N/A N/A N/A N/A
+TF-IDF+2-Gram 65.72 78.93 77.67 42.96 80.34 82.52 82.31 82.19 N/A N/A N/A N/A N/A
+TF-IDF+3-Gram 65.81 78.97 77.98 43.10 80.77 82.63 81.69 82.33 N/A N/A N/A N/A N/A
+TF-IDF-ICF+2-Gram 64.33 80.14 78.40 43.22 82.19 83.12 82.13 82.44 N/A N/A N/A N/A N/A
+TF-IDF-ICF+3-Gram 64.27 80.31 78.42 43.23 82.76 83.12 82.15 82.53 N/A N/A N/A N/A N/A
+Word2Vec+CBOW 28.71 58.16 60.67 57.90 62.61 71.18 70.13 70.69 72.39 73.65 74.68 75.89 82.31
+(gensim)
+Word2Vec+Skipgram 35.95 57.84 62.94 60.62 67.98 71.79 71.05 69.98 74.23 75.63 76.92 80.39 83.26
+(gensim)
+Word2Vec+CBOW+ 28.55 57.81 60.43 56.89 64.69 71.19 69.72 68.87 73.13 76.98 75.97 80.14 82.79
+Skipgram(gensim)
+Word2Vec+CBOW 24.13 55.79 51.07 43.26 60.53 64.67 63.19 62.74 79.54 81.26 82.39 81.37 83.76
+(tensorflow)
+Word2Vec+Skipgram 25.26 57.81 54.32 44.17 61.29 64.98 63.55 61.87 79.98 82.05 82.31 82.91 82.77
+(tensorflow)
+Word2Vec+CBOW+ 24.89 55.86 53.68 43.29 60.95 64.83 63.14 61.68 78.81 82.39 80.39 79.68 81.26
+Skipgram(tensorflow)
+FastText+CBOW 56.82 67.64 71.62 72.69 72.86 76.21 73.42 72.87 77.37 79.81 80.45 80.11 82.38
+FastText+Skipgram 66.85 67.78 71.61 72.58 72.59 76.29 74.51 73.27 79.91 81.29 84.25 83.22 84.27
+FastText+CBOW+ 59.87 67.74 71.64 72.62 72.89 76.23 75.85 72.96 78.63 80.94 82.71 81.21 83.57
+Skipgram
+GloVe+CBOW 55.72 66.52 71.23 57.89 72.43 74.89 75.76 70.83 76.39 78.35 79.42 78.98 80.53
+GloVe+Skipgram 65.35 67.39 70.54 58.93 71.99 75.61 74.38 69.87 78.13 75.53 81.32 80.32 81.26
+GloVe+CBOW+ 61.37 65.74 71.27 64.79 70.99 72.94 71.29 70.89 73.41 78.91 79.47 78.96 80.93
+Skipgram
+Bangla-BERT+CBOW 63.47 84.26 83.49 67.91 84.67 85.79 83.41 84.62 88.89 86.41 86.49 87.91 89.13
+skipBangla-BERT 64.36 83.19 83.77 66.43 84.88 85.34 83.59 84.91 88.91 85.73 85.96 88.33 90.24
+Bangla-BERT+CBOW+ 64.53 84.37 83.73 67.05 84.79 85.77 82.97 84.77 88.86 86.90 86.81 88.13 89.91
+Skipgram
+0.85 respectively. Among all the models, KNN got the worst f1-score The performance of a learning model depends mostly on the ex-
+of0.79,asitobtainedtheworstprecisionandrecallvalues.Amongall tractedfeaturesfromthedataset.Featureextractionisveryimportant
+the implemented algorithms, KNN is the only learning model that is in text mining related works. So, it is an important aspect to know
+lazy learner. It has no training phase. This is the reason for its worst whichfeatureextractionmethodismoreefficientwithourpresenttask
+outcomes.TheproposeddatasetcontainhumanBanglacomments,soit at hand. In our work, we have examined different feature extraction
+isveryreartohavetheuseofstandardlanguagealways.Ratheritcan techniques. The average performance of different feature extraction
+havelocalBanglawords,localfolkwords,slang’setc.So,trainingisa methods are summarized in Fig. 19, where Bangla-BERT outperforms
+musttogetpromisingoutcomesfromamodel.ExceptKNN,theother allothermethodswithanaverageaccuracyof92.24%.FastTextmodel
+modelsareeagerlearnersandtheyproducedsignificantresultsinboth showsanaccuracyof81.09%beingthe2ndhighestmetricforfeature
+15and3categoriesversionsofthedataset. extraction. TF-IDF-ICF metric outperforms the traditional TF-IDF and
+20"
+21,"Md.S.IslamandK.M.Alam NaturalLanguageProcessingJournal7(2024)100069
+Fig.17. Recallscoresoftheimplementedalgorithms.
+Fig.18. F1-scoresoftheimplementedalgorithms.
+Fig.19. Averageperformanceofdifferentfeatureextractiontechniques.
+21"
+22,"Md.S.IslamandK.M.Alam NaturalLanguageProcessingJournal7(2024)100069
+Table26
+Obtainedresultsofappliedalgorithmsusingdifferentfeatureextractiontechniquesbasedon3sentimentcategories.
+Feature Accuracy(%)
+BNB DT LR KNN SVM RF XGB GB RNN LSTM Bi-LSTM CNN CNN-
+BiLSTM
+BOW+2-Gram 80.32 82.37 83.04 57.33 82.43 83.78 82.47 82.88 N/A N/A N/A N/A N/A
+BOW+3-Gram 80.13 81.69 82.34 59.75 81.66 83.96 82.39 81.89 N/A N/A N/A N/A N/A
+TF-IDF+2-Gram 82.69 88.23 88.04 58.39 89.47 90.33 90.45 89.97 N/A N/A N/A N/A N/A
+TF-IDF+3-Gram 83.05 88.21 88.19 61.46 89.48 90.41 90.23 90.17 N/A N/A N/A N/A N/A
+TF-IDF-ICF+2-Gram 83.18 88.95 88.61 58.20 89.92 91.07 90.86 89.99 N/A N/A N/A N/A N/A
+TF-IDF-ICF+3-Gram 83.31 89.02 88.74 59.16 90.01 91.16 89.56 90.45 N/A N/A N/A N/A N/A
+Word2Vec+CBOW 65.82 78.83 80.84 81.11 81.86 85.78 84.35 83.26 83.49 83.99 84.74 84.56 89.57
+(gensim)
+Word2Vec+Skipgram 69.19 79.92 81.46 80.31 83.20 86.44 84.53 84.36 82.43 87.94 86.24 85.41 90.13
+(gensim)
+Word2Vec+CBOW+ 64.83 78.54 80.91 81.09 81.89 85.99 84.49 85.23 84.58 86.78 89.05 88.17 92.48
+Skipgram(gensim)
+Word2Vec+CBOW 54.72 73.35 75.66 71.26 78.59 80.46 82.33 81.16 83.45 85.90 87.43 89.99 89.93
+(tensorflow)
+Word2Vec+Skipgram 56.13 77.91 78.52 74.89 79.94 80.09 84.06 83.34 84.65 86.19 89.72 87.70 92.30
+(tensorflow)
+Word2Vec+CBOW+ 54.97 77.18 76.99 74.57 78.92 79.99 84.14 82.73 81.94 86.31 90.18 90.02 91.61
+Skipgram(tensorflow)
+FastText+CBOW 65.82 76.64 80.61 81.11 81.86 85.21 86.49 84.45 85.73 89.90 88.15 91.15 92.35
+FastText+Skipgram 75.85 76.78 81.27 81.58 82.34 85.29 87.95 88.21 89.55 90.31 92.19 90.95 93.54
+FastText+CBOW+ 75.83 76.63 80.97 81.61 81.93 85.23 85.69 87.89 90.14 90.78 91.44 91.08 93.25
+Skipgram
+GloVe+CBOW 67.23 75.19 78.47 79.63 80.96 85.35 84.14 86.51 88.90 86.05 87.68 89.96 91.55
+GloVe+Skipgram 73.89 75.82 80.94 80.38 81.53 85.67 85.19 88.98 84.93 87.34 89.95 90.42 92.33
+GloVe+CBOW+ 76.12 76.07 79.57 80.44 81.29 85.12 85.32 87.93 85.66 86.26 89.92 90.49 92.28
+Skipgram
+Bangla-BERT+CBOW 80.13 83.16 86.91 78.92 92.14 91.03 92.34 90.68 92.89 94.13 94.45 93.44 94.47
+skipBangla-BERT 82.15 83.17 87.72 80.14 92.37 91.09 92.55 91.87 93.03 94.37 94.66 94.26 95.71
+Bangla-BERT+CBOW+ 81.99 83.21 87.79 79.54 92.29 91.14 92.47 91.74 93.14 94.26 94.68 94.55 95.27
+Skipgram
+Table27 2022(Prottashaetal.,2022)usedsixdatasetsandobtainedhighestf1-
+Best performance measurements of different domains using (skipBangla-BERT) based scoreandaccuracywithCNN-BiLSTMmodelof0.93and94.15%.The
+on15categories.
+veryrecentwork(Kabiretal.,2023)usedamoderatelylargedataset
+Domain Bestmodel Precision Recall F1-score Accuracy(%)
+of 158,065 instances and achieved highest f1-score 0.93 using BERT
+ML SVM 0.81 0.86 0.83 84.88
+model. Another new work (Bitto et al., 2023) used a dataset of only
+EL RF 0.78 0.91 0.84 85.34
+DL CNN-BiLSTM 0.86 0.93 0.89 90.24 1400 reviews from food delivery startup and achieved an accuracy
+of 91.07% and f1-score of 0.85. Our proposed dataset contain more
+instancesthanthecompared4otherexistingrecentworks.Tothebest
+Table28
+BestperformancemeasurementsofdifferentdomainsusingskipBangla-BERTbasedon of our knowledge, we have created one of the largest document-level
+3categories. Bangla SA corpus of 203,463 comments from social media. Most of
+Domain Bestmodel Precision Recall F1-score Accuracy(%) theworkonBanglasentimentanalysisconsideronly3basicsentiment
+ML SVM 0.96 0.91 0.93 92.37 categories (positive, negative and neutral). But in this work we have
+EL XGB 0.89 0.99 0.94 92.55 examinedsentimentanalysisonboth15categoriesand3categoriesand
+DL CNN-BiLSTM 0.97 0.94 0.95 95.71
+noticed that accuracy (i.e. results) and no. of categories are inversely
+proportionaltoeachother.Moreover,theproposedworkalsodiscover
+anewhybridfeatureextractionmethod(skipBangla-BERT)forBangla
+BOW metrics. Word2Vec along with gensim and tensorflow libraries textual data which outperforms 20 other hybrid methods. We have
+show an accuracy of 65.73% and 62.81% respectively. In our experi-
+implemented 13 different algorithms from 3 different domains from
+ment,wehavefoundthatWord2Vecperformedworstcomparedtothe
+ML, EL and DL, among them the hybrid method (CNN-BiLSTM) from
+otherfeaturemetrics.
+DL domain outperforms the others. The best achieved accuracy is
+The comparison among existing recent works and our proposed
+90.24%in15categoriesand95.71%in3categories.Anothergraphical
+work is illustrated in Table [?] where we have measured the dataset
+performancemetricthatisveryusefulformachinelearningalgorithms
+used,no.ofcategories,featuremetric,usedmodel,f1-scoreandaccu-
+is the receiver operating characteristic (ROC) curve (Bradley, 1997).
+racyascomparativefeatures.In2022(Bhowmiketal.,2022)amethod
+was proposed for Bangla sentiment analysis using extended lexicon We have shown the ROC curves for both the 15 and 3 categories in
+dictionary and deep learning algorithms. They used two aspect based Figs.20and21respectively.Individualareaundercurve(AUC)values
+datasets on Cricket and Restaurant and obtained highest accuracy of are also given in the ROC curves to observe the significance of each
+84.18% using the hybrid method BERT-LSTM. Another method from category(seeTable29).
+22"
+23,"Md.S.IslamandK.M.Alam NaturalLanguageProcessingJournal7(2024)100069
+Table29
+Comparisonamongexistingworksandourproposedwork.
+Name Year Dataset No.of Feature Best F1-Score Accuracy
+used categories metric model (%)
+Bhowmiketal.(2022) 2022 2900& 3 Word2Vec BERT- N/A 84.18
+2600 LSTM
+Prottashaetal.(2022) 2022 2900& 3 BERT CNN- 0.93 94.15
+2600& BiLSTM
+4others
+Kabiretal.(2023) 2023 (BanglaBook) 3 BOW+ BERT 0.93 N/A
+158,065 N-Gram
+Bittoetal.(2023) 2023 1400 2 Word2Vec LSTM 0.85 91.07
+IslamandAlam(2023b) 2023 44,491 3 TF-IDF CNN- 0.90 90.96
+BiGRU
+Miaetal.(2024) 2024 6500 3 TF-IDF,GloVe BERT 0.65 65.00
+3 skipBangla- CNN- 0.96 95.71
+OurProposed (BangDSA) BERT BiLSTM
+2024
+(SA_Bangla) 203,463
+15 skipBangla- CNN- 0.91 90.24
+BERT BiLSTM
+Fig.22. Friedmantestbasedon15categories.
+Fig.20. ROCcurveofCNN-BiLSTMmodelbasedon15categories.
+Fig.23. Friedmantestbasedon3categories.
+of 15 categories SVM, RF and CNN-BiLSTM are the best models from
+ML,ELandDLdomains(seeTable25).Inasimilarfashion,forthe3
+categories SVM, XGB and CNN-BiLSTM are the best models from ML,
+EL and DL domains (see Table 26). The obtained accuracy scores for
+these3modelsusingdifferentfeaturesaretakentoruntheFriedman
+test.Theenvironmentofthetest:thelevelofsignificanceis0.05.An
+open source online statistical calculator3 is used to run the test. The
+calculationsummaryofthe𝜒2statisticisshowninFigs.22and23for
+𝑟
+the15and3categoriesrespectively.
+The obtained results from the test based on 15 categories, Fried-
+man 𝜒2 statistic is 31.05, the degrees of freedom (𝑑𝑓) = 2, 𝑝-value
+𝑟
+<0.00001.Theresultissignificantbasedon15categoriesat𝑝<0.05.
+The obtained results from the test based on 3 categories, Friedman
+𝜒2 statistic is 20.9333, the degrees of freedom (𝑑𝑓) = 2, 𝑝-value is
+Fig.21. ROCcurveofCNN-BiLSTMmodelbasedon3categories. 𝑟
+0.00003.Theresultissignificantbasedon3categoriesat𝑝<0.05.So,
+boththetestresultsaresignificantat𝑝<0.05.
+4.4. Statisticaltest(friedmantest)
+4.5. Limitationoftheproposedwork
+To observe the statistical significance of the obtained results for Thoughtheproposeddataset(BangDSA)isoneofthelargestdoc-
+both15and3categories,wehaveexaminedthenon-parametricstatis- ument level sentiment analysis datasets, but it is not a balanced one.
+ticaltestcalledFriedmantest(LiuandXu,2022)ontheresultsobtained
+for the best performed models from ML, EL and DL domains. In case 3 https://www.socscistatistics.com/tests/friedman/default.aspx
+23"
+24,"Md.S.IslamandK.M.Alam NaturalLanguageProcessingJournal7(2024)100069
+Fig.24. Performanceof15sentimentcategoriesusingskipBangla-BERT.
+sentiment categories by 5 native annotators and we have validated
+the annotation process by different 40 native Bangla speakers with a
+validation accuracy of 94.67%. The proposed dataset approximately
+followstheZipf’slaw,covering32.84%functionwordswithavocab-
+ularygrowthrateof0.053,taggedbothon15and3categories.So,it
+can be said that it is a good dataset indeed. The proposed work also
+focuses on examining different hybrid feature extraction techniques.
+TF-IDF-ICF outperforms the traditional TF-IDF and BOW method, 3-
+gramslightlyperformsbetterthan2-gram.Amongthewordembedding
+modelsFastTextperformsbetterthanWord2VecandGloVe,Skipgram
+surpasses the traditional CBOW mechanism. This work examined 21
+different hybrid feature extraction techniques and found the novel
+method (skipBangla-BERT) which outperforms all other techniques.
+For the classification task, we have implemented 5 ML algorithms;
+Fig.25. Performanceof3sentimentcategoriesusingskipBangla-BERT. 3 EL algorithms; 4 DL algorithms and a hybrid DL method CNN-
+BiLSTM.Amongtheimplementedalgorithms,KNNobtainedtheworst
+performance as it is a lazy learner, KNN achieved highest 72.69%
+Somecategoriessuchasthesurprise,relief,worry,fear,andhatecontain and81.58%accuracyfor15and3categoriesrespectively;restofthe
+very less instances compared to the other categories which can cause otherclassifiersarealleagerlearnersandtheyrequiretrainingphase.
+theoverfittingsituations.Theperformancecomparisonamongthe15 ThehybridmethodCNN-BiLSTMalongwithfeaturemetricskipBangla-
+and3sentimentcategoriesusingskipBangla-BERTaregiveninFigs.24 BERTproducedthebestresultsinboth15and3categoriesversionsof
+and 25 respectively. The Fear, Hate and Neutral categories did not thedataset.ThebestacquiredaccuracyfortheCNN-BiLSTMmodelis
+perform well compared to the other sentiment categories, as these 90.24% in 15 categories and 95.71% in 3 categories. It is noticed by
+categories have less number of samples in training. We expect that experimentsthatthenumberofcategoriesandmodel’sperformanceis
+byincreasingthetrainingsamplesofthosecategoriestheperformance inverselyproportional.Astatisticaltest(Friedmantest)wasperformed
+can be increased more. Though feature importance understanding is ontheobtainedresultstoobservethestatisticalsignificancewith0.05
+essentialforthedigitaldevelopmentofalanguage.Butinthiswork,we levelofsignificance.Thestatisticaltestshowsthattheobtainedresults
+didnotconsideranyexplainableartificialintelligence(AI)techniques. are significant in both 15 and 3 categories. In the future, we want to
+ThefundamentalproblemofAIandlearning-relatedtasksisthelackof enrichandbalanceourdatasetmoreandconvertittoarepresentative
+interpretabilityofamodelbeingperformingwellorpoorly,whichfea- one for Bangla SA and explore evolutionary algorithms for extracting
+turesareresponsibleforclassifyingadocumentintoacertaincategory, featuresfromtexts.
+whicharethetopmostimportantfeatures,andsoon.
+CRediTauthorshipcontributionstatement
+5. Conclusion
+Md. Shymon Islam: Formal analysis, Investigation, Methodology,
+Inthismoderntechnologicallyadvancedworld,SentimentAnalysis
+Visualization,Writing–originaldraft,Resources,Software,Validation.
+(SA) is a very important topic in every language due to its various
+KaziMasudulAlam:Conceptualization,Supervision.
+trendy applications. But it is a matter of regret that a few research
+works have been conducted in Bangla language on SA compared to
+Declarationofcompetinginterest
+otherlanguagesduetolackofpubliclyavailabledatasetsandresources.
+Theprincipleobjectiveofthisworkistodevelopanewcomprehensive
+dataset for Bangla SA, then search for a better hybrid feature metric Theauthorsdeclarethattheyhavenoconflictsofinterest.
+thatcanassistdifferentlearningmodelstomakeefficientpredictions,
+and finally find one or more efficient learning models from either Acknowledgments
+machinelearning,ensemblelearningordeeplearningtechniques.The
+proposed dataset contain 203,493 Bangla comments collected from 5 AuthorswouldliketothanktheComputerScienceandEngineering
+microblogging sites. The comments are annotated into 15 predefined Discipline,KhulnaUniversity,Bangladeshforprovidingresourcesand
+24"
+25,"Md.S.IslamandK.M.Alam NaturalLanguageProcessingJournal7(2024)100069
+time for the design and implementation of this research work and Hassan,M.,Shakil,S.,Moon,N.N.,Islam,M.M.,Hossain,R.A.,Mariam,A.,Nur,F.N.,
+alsothanktosomestudentsfromtheDepartmentofComputerScience 2022.Sentimentanalysisonbanglaconversationusingmachinelearningapproach.
+and Engineering, North Western University, Bangladesh for being in- Int. J. Electr. Comput. Eng. (IJECE) 12, 5562–5572. http://dx.doi.org/10.11591/
+ijece.v12i5.pp5562--5572.
+volvedinthedatasetcollectionandannotationprocessofthisresearch
+Islam, M.S., Alam, K.M., 2023a. An empiric study on bangla sentiment analysis
+work. using hybrid feature extraction techniques. In: 14th International Conference on
+ComputingCommunicationandNetworkingTechnologies.(ICCCNT),pp.1–7.http:
+References //dx.doi.org/10.1109/ICCCNT56998.2023.10308114.
+Islam, M.S., Alam, K.M., 2023b. Sentiment analysis on bangla food reviews using
+machine learning and explainable NLP. In: 26th International Conference on
+Akther,A.,Islam,M.S.,Sultana,H.,Rahman,A.R.,Saha,S.,Alam,K.M.,Debnath,R.,
+Computer and Information Technology. (ICCIT), pp. 1–6. http://dx.doi.org/10.
+2022. Compilation, analysis and application of a comprehensive bangla corpus
+1109/ICCIT60459.2023.10441309.
+kumono.IEEEAccess10,79999–80014.http://dx.doi.org/10.1109/ACCESS.2022.
+Junaid, M.I.H., Hossain, F., Upal, U.S., Tameem, A., Kashim, A., Fahmin, A., 2022.
+3195236.
+Bangla food review sentimental analysis using machine learning. In: IEEE 12th
+Alam, M.H., Rahoman, M.M., Azad, M.A.K., 2017. Sentiment analysis for bangla
+Annual Computing and Communication Workshop and Conference. (CCWC), pp.
+sentences using convolutional neural network. In: 20th International Conference
+0347–0353.http://dx.doi.org/10.1109/CCWC54503.2022.9720761.
+ofComputerandInformationTechnology.(ICCIT),pp.1–6.http://dx.doi.org/10.
+Kabir,M.,Mahfuz,O.B.,Raiyan,S.R.,Mahmud,H.,Hasan,M.K.,2023.BanglaBook:A
+1109/ICCITECHN.2017.8281840.
+large-scalebangladatasetforsentimentanalysisfrombookreviews.Comput.Lang.
+Alvi, N., Talukder, K.H., Uddin, A.H., 2022. Sentiment analysis of bangla text using
+http://dx.doi.org/10.48550/arXiv.2305.06595.
+gatedrecurrentneuralnetwork.In:InternationalConferenceonInnovativeCom-
+Liu, J., Xu, Y., 2022. T-friedman test: A new statistical test for multiple comparison
+putingandCommunicationsAdvancesinIntelligentSystemsandComputing,vol.
+withanadjustableconservativenessmeasure.Int.J.Comput.Intell.Syst.15(29),
+1388,pp.77–86.http://dx.doi.org/10.1007/978--981--16--2597--8_7.
+29.http://dx.doi.org/10.1007/s44196--022--00083--8.
+Amin, A., Hossain, I., Akther, A., Alam, K.M., 2019. Bengali VADER: A sentiment
+Manning,C.,Schutze,H.,1999.FoundationsofStatisticalNaturalLanguageProcessing.
+analysisapproachusingmodiedVADER.In:InternationalConferenceonElectrical,
+MITPress,Cambridge,MA,USA.
+ComputerandCommunicationEngineering.(ECCE),pp.1–6.http://dx.doi.org/10.
+Mia,M.,Das,P.,Habib,A.,2024.Verse-basedemotionanalysisofbengalimusicfrom
+1109/ECACE.2019.8679144.
+lyricsusingmachinelearningandneuralnetworkclassifiers.Int.J.Comput.Digital
+Azmin,S.,Dhar,K.,2019.Emotiondetectionfrombanglatextcorpususingnaivebayes
+Syst.15(1),359–370.http://dx.doi.org/10.12785/ijcds/150128.
+classifier.In:4thInternationalConferenceonElectricalInformationandCommu-
+Nafisa,N.,Maisha,S.J.,Masum,A.K.M.,2023.Documentlevelcomparativesentiment
+nicationTechnology.(EICT),pp.1–6.http://dx.doi.org/10.1109/EICT48899.2019.
+analysis of bangla news using deep learning-based approach LSTM and machine
+9068797.
+learningapproaches.Appl.Intell.Ind.4.0198–211.
+Bhattacharjee, A., Hasan, T., Ahmad, W., Mubasshir, K.S., Islam, M.S., Iqbal, A.,
+Prottasha, N.J., Sami, A.A., Kowsher, M., Murad, S.A., Bairagi, A.K., Masud, M.,
+Rahman, M.S., Shahriyar, R., 2022. BanglaBERT: Language model pretraining
+Baz,M.,2022.TransferlearningforsentimentanalysisusingBERTbasedsupervised
+and benchmarks for low-resource language understanding evaluation in bangla.
+fine-tuning.Sensors22,4157.http://dx.doi.org/10.3390/s22114157.
+In: Findings of the Association for Computational Linguistics: NAACL 2022. pp.
+Rafat, A.A.A., Salehin, M., Khan, F.R., Hossain, S.A., Abujar, S., 2019. Vector rep-
+1318–1327.http://dx.doi.org/10.18653/v1/2022.findings--naacl.98.
+resentation of bengali word using various word embedding model. In: 2019 8th
+Bhowmik,N.R.,Arifuzzaman,M.,Mondal,M.R.H.,2022.Sentimentanalysisonbangla
+InternationalConferenceSystemModelingandAdvancementinResearchTrends.
+text using extended lexicon dictionary and deep learning algorithms. Array 3,
+(SMART),pp.27–30.http://dx.doi.org/10.1109/SMART46866.2019.9117386.
+100123.http://dx.doi.org/10.1016/j.array.2021.100.
+Rahman, F., 2019. An annotated bangla sentiment analysis corpus. In: International
+Bitto, A.K., Bijoy, M.H.I., Arman, M.S., Mahmud, I., Das, A., Majumder, J., 2023.
+Conference on Bangla Speech and Language Processing. (ICBSLP), pp. 1–5. http:
+SentimentanalysisfromBangladeshifooddeliverystartupbasedonuserreviews
+//dx.doi.org/10.1109/ICBSLP47725.2019.201474.
+usingmachinelearninganddeeplearning.Bull.Electr.Eng.Inform.12,2282–2291.
+Rahman,M.A.,Dey,E.k.,2018.Datasetsforaspect-basedsentimentanalysisinbangla
+http://dx.doi.org/10.11591/eei.v12i4.4135.
+anditsbaselineevaluation.Data3,15.http://dx.doi.org/10.3390/data3020015.
+Bradley, A.P., 1997. The use of the area under the ROC curve in the evaluation of
+Rashid, M.R.A., Hasan, K.F., Hasan, R., Das, A., Sultana, M., Hasan, M., 2024. A
+machinelearningalgorithms.PatternRecognit.30(7),1145–1159.http://dx.doi.
+comprehensive dataset for sentiment and emotion classification from Bangladesh
+org/10.1016/S0031--3203(96)00142--2.
+e-commercereviews.DataBrief53,110052.http://dx.doi.org/10.1016/j.dib.2024.
+Camacho-Collados,J.,Pilehvar,M.T.,2018.Fromwordtosenseembeddings:asurvey
+110052.
+onvectorrepresentationsofmeaning.J.ArtificialIntelligenceRes.63(1),743–788.
+Shafin, M.A., Hasan, M.M., Alam, M.R., Mithu, M.A., Nur, A.U., Faruk, M.O.,
+http://dx.doi.org/10.1613/jair.1.11259.
+2020. Product review sentiment analysis by using NLP and machine learning in
+Cerqueira,T.,Ribeiro,F.M.,Pinto,V.H.,Lima,J.,Gonçalves,G.,Gloveprototypefor
+bangla language. In: 23rd International Conference on Computer and Informa-
+feature extraction applied to learning by demonstration purposes. Appl. Sci. 12
+tion Technology. (ICCIT), pp. 1–5. http://dx.doi.org/10.1109/ICCIT51783.2020.
+(21),2076–3417.http://dx.doi.org/10.3390/app122110752.
+9392733.
+Chawla, N.V., Bowyer, K.W., Hall, L.O., Kegelmeyer, W.P., 2002. SMOTE: Synthetic
+Sharmin, S., Chakma, D., 2021. Attention-based convolutional neural network for
+minorityover-samplingtechnique.J.ArtificialIntelligenceRes.16,321–357.http:
+bangla sentiment analysis. AI Soc. 36, 381–396. http://dx.doi.org/10.1007/
+//dx.doi.org/10.1613/jair.953.
+s00146--020--01011--0.
+Chowdhury, S., Chowdhury, W., 2014. Performing sentiment analysis in bangla
+Sumit,S.H.,Hossan,M.Z.,AlMuntasir,T.,Sourov,T.,2018.Exploringwordembedding
+microblog posts. In: IEEE International Conference on Informatics, Electronics &
+forbanglasentimentanalysis.In:InternationalConferenceonBanglaSpeechand
+Vision.(ICIEV),pp.1–6.http://dx.doi.org/10.1109/ICIEV.2014.6850712.
+LanguageProcessing.pp.1–5.http://dx.doi.org/10.1109/ICBSLP.2018.8554443.
+Dash, N.S., 2005. Corpus Linguistics and Language Technology: With Reference to
+Tabassum,N.,Khan,M.I.,2019.Designanempiricalframeworkforsentimentanalysis
+IndianLanguages.MittalPublications,NewDelhi,India.
+frombanglatextusingmachinelearning.In:InternationalConferenceonElectrical,
+Habibullah, M., Islam, M.S., Jahura, F.T., Biswas, J., 2023. Bangla document clas-
+ComputerandCommunicationEngineering.(ECCE),pp.1–5.http://dx.doi.org/10.
+sification based on machine learning and explainable NLP. In: 6th International
+1109/ECACE.2019.8679347.
+ConferenceonElectricalInformationandCommunicationTechnology.(EICT),pp.
+Tuhin,R.A.,Paul,B.K.,Nawrine,F.,Akter,M.,Das,A.K.,2019.Anautomatedsystemof
+1–6.http://dx.doi.org/10.1109/EICT61409.2023.10427766.
+sentimentanalysisfrombanglatextusingsupervisedlearningtechniques.(ICCCS),
+Hassan, A., Amin, M.R., Azad, A.K.A., Mohammed, N., 2016. Sentiment analysis on
+pp.360–364.http://dx.doi.org/10.1109/CCOMS.2019.8821658.
+banglaandromanizedbanglatextusingdeeprecurrentmodels.In:International
+Wang,D.,Zhang,H.,2010.Inverse-category-frequencybasedsupervisedtermweighting
+WorkshoponComputationalIntelligence.(IWCI),pp.51–56.http://dx.doi.org/10.
+schemefortextcategorization.p.15,arXivpreprintarXiv:1012.2609.
+1109/IWCI.2016.7860338.
+25"
